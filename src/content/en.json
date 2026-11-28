@@ -1,0 +1,469 @@
+{
+  "lang": "en",
+  "htmlLang": "en",
+  "ogLocale": "en_US",
+  "label": "EN",
+  "langName": "English",
+  "meta": {
+    "title": "Macedev | Custom websites and apps | Lucas Macêdo, Parelhas, Brazil",
+    "description": "Macedev builds websites, menus with WhatsApp ordering, 360° virtual tours and Android apps for businesses, schools and projects. By Lucas Macêdo, from Parelhas, Brazil.",
+    "ogTitle": "Macedev | Custom websites and apps",
+    "ogDescription": "Websites, online ordering, 360° tours and Android apps. From portfolio to Google, all organized.",
+    "ogImageAlt": "Macedev symbol in green on a black background, with the text macedev",
+    "jobTitle": "Web and Android developer",
+    "serviceType": "Website and app development"
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "themeToDark": "Switch to dark mode",
+    "themeToLight": "Switch to light mode",
+    "langLabel": "Language",
+    "home": "Macedev, home",
+    "external": "opens in a new tab",
+    "backTop": "Back to top"
+  },
+  "nav": {
+    "services": "Services",
+    "tour": "360° tour",
+    "works": "Work",
+    "how": "How I work",
+    "about": "About",
+    "contact": "Contact",
+    "cta": "Get a quote"
+  },
+  "hero": {
+    "cmd": "macedev new site --for \"your business\"",
+    "h1": "Websites and apps your customers <em>find</em>, <em>understand</em> and <em>use</em>.",
+    "sub": "A menu with WhatsApp ordering, a 360° virtual tour of your space, systems with login and database. I'm Lucas, a developer from Parelhas, Brazil, and I work with you from the first sketch to the live site.",
+    "ctaPrimary": "Get a quote",
+    "ctaSecondary": "See my work",
+    "chips": [
+      "Responsive",
+      "Shows up on Google",
+      "360° tour",
+      "WhatsApp ordering"
+    ],
+    "badgeHint": "Drag the badge. Click to flip it.",
+    "badgeLabel": "Interactive badge of Lucas Macêdo. Drag to swing it, click or press Enter to flip it."
+  },
+  "badge": {
+    "tag": "DEV",
+    "name": "Lucas Macêdo",
+    "role": "Web and Android developer",
+    "place": "Parelhas, Brazil",
+    "idLabel": "ID",
+    "idValue": "MCD-0001",
+    "status": "taking projects",
+    "backTitle": "contact",
+    "backHint": "click to flip"
+  },
+  "stats": [
+    {
+      "n": "528",
+      "l": "real ENEM exam questions in Studay"
+    },
+    {
+      "n": "18",
+      "l": "rooms in 360° in MapsIF"
+    },
+    {
+      "n": "6",
+      "l": "gamification levels in Studay"
+    },
+    {
+      "n": "320 px",
+      "l": "narrowest screen width tested"
+    }
+  ],
+  "services": {
+    "eyebrow": "services",
+    "title": "What I can build for you",
+    "intro": "Every project starts from your brand and from what your customer wants to do first. Prices on request: you get price and deadline in writing before I start.",
+    "items": [
+      {
+        "icon": "site",
+        "title": "Websites and landing pages",
+        "text": "Business site, portfolio or campaign page. Fast, responsive and ready to show up on Google.",
+        "points": [
+          "Works on any screen",
+          "Nice link preview on WhatsApp and social media",
+          "Technical SEO and Search Console"
+        ]
+      },
+      {
+        "icon": "order",
+        "title": "Menu and online ordering",
+        "text": "For burger joints, pizzerias and delivery. The order button is always in sight and the order arrives ready on your WhatsApp.",
+        "points": [
+          "Clear menu with photos",
+          "Order built and sent to WhatsApp",
+          "Address and opening hours up front"
+        ]
+      },
+      {
+        "icon": "tour",
+        "title": "360° virtual tour",
+        "text": "Customers step into your space before they visit. Great for restaurants, shops, schools and lodging.",
+        "points": [
+          "360° photos of your rooms",
+          "Switch rooms with one tap",
+          "Works on phones"
+        ]
+      },
+      {
+        "icon": "app",
+        "title": "Android apps",
+        "text": "Apps in Java, built in Android Studio, from prototype to installable APK.",
+        "points": [
+          "Can work offline",
+          "Simple, direct interface",
+          "Install guide"
+        ]
+      },
+      {
+        "icon": "db",
+        "title": "Systems with a database",
+        "text": "Login, sign-ups, dashboards, rankings and reports. The same technical base as Studay.",
+        "points": [
+          "PHP and MySQL",
+          "Protected passwords and server-side validation",
+          "Admin panel"
+        ]
+      },
+      {
+        "icon": "brand",
+        "title": "Visual identity and graphics",
+        "text": "Your site follows your brand. If you don't have one yet, I organize colors, fonts and logo into a simple kit.",
+        "points": [
+          "Brand kit",
+          "Social media graphics in Canva",
+          "Same look on every channel"
+        ]
+      }
+    ]
+  },
+  "tour": {
+    "eyebrow": "360° tour",
+    "title": "Show your space from the inside",
+    "text": "People who don't know a place hesitate to go. With a 360° tour the customer looks around, picks a room and knows what to expect. This demo uses real rooms from the IFSertãoPB campus in Santa Luzia, from my MapsIF project.",
+    "points": [
+      "Works on phone and desktop",
+      "No app to install",
+      "Good for dining rooms, kitchens, storefronts, rooms and displays"
+    ],
+    "cta": "I want a tour of my space",
+    "viewerLabel": "360° viewer. Drag to look around. Use the arrow keys to rotate and plus or minus to zoom.",
+    "hint": "Drag to look around",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "loading": "loading room",
+    "noGl": "Your browser could not start the 360° viewer. Scroll the image sideways to see the room.",
+    "roomsLabel": "Rooms",
+    "rooms": {
+      "frente": "Front entrance",
+      "refeitorio": "Cafeteria",
+      "biblioteca": "Library",
+      "lab": "Computer lab",
+      "corredor": "Block corridor",
+      "auditorio": "Auditorium"
+    }
+  },
+  "works": {
+    "eyebrow": "work",
+    "title": "Projects that are already live",
+    "intro": "Two big projects and a few smaller ones. All of them are open source on GitHub, so you can see how they were built.",
+    "studay": {
+      "tag": "Web · team of 3",
+      "name": "Studay",
+      "subtitle": "The class ENEM platform",
+      "text": "A study site with real accounts, XP, weekly ranking, an ENEM mock exam with 528 questions, Pomodoro, flashcards and a portal with the class websites. It was born on a day without electricity: we sketched on paper, moved to Canva and then to code.",
+      "role": "My role: development.",
+      "points": [
+        "Sign-up and login backed by a database",
+        "XP calculated on the server, never in the browser",
+        "Weekly and overall ranking, updated live",
+        "Mock exam with timer, grading and a mistakes notebook"
+      ],
+      "stack": "HTML · CSS · JavaScript · PHP 8 · MySQL",
+      "site": "Open the site",
+      "code": "View the code",
+      "alt1": "Studay home page with Faísca, the candle mascot",
+      "alt2": "Studay on a phone: home screen, ranking and ENEM mock exam"
+    },
+    "mapsif": {
+      "tag": "Android · Final project",
+      "name": "MapsIF",
+      "subtitle": "Campus guide in 360°",
+      "text": "An Android app that walks you through the campus blocks and floors in a 360° tour, right from your phone. We scanned the rooms, organized everything by block and made it work without internet. It was shown at the campus Technology Week.",
+      "role": "My role: Android development.",
+      "points": [
+        "360° tour of 18 rooms",
+        "Menu by block and floor",
+        "Works offline",
+        "APK with install guide"
+      ],
+      "stack": "Java · Android SDK · Pannellum · Material Design",
+      "site": "Open the site",
+      "apk": "Download the APK",
+      "code": "View the code",
+      "alt": "MapsIF home screen showing an aerial view of the campus and the buttons for blocks A and B"
+    },
+    "others": {
+      "title": "More on GitHub",
+      "items": [
+        {
+          "name": "ConvertAí",
+          "tag": "Web",
+          "text": "Temperature converter between Celsius, Fahrenheit and Kelvin. Warns when the value is below absolute zero.",
+          "stack": "HTML · CSS · JavaScript",
+          "linkKey": "convertaiRepo"
+        },
+        {
+          "name": "O Guarani",
+          "tag": "Web",
+          "text": "Companion site for a Portuguese Literature lapbook. A QR Code in the school hallway led visitors to it.",
+          "stack": "HTML · CSS · JavaScript",
+          "linkKey": "guaraniRepo"
+        },
+        {
+          "name": "Algoritmos",
+          "tag": "Python",
+          "text": "Programming logic exercises from the technical course, organized by topic and worksheet.",
+          "stack": "Python",
+          "linkKey": "algoritmosRepo"
+        }
+      ],
+      "open": "View on GitHub",
+      "all": "See all repositories"
+    }
+  },
+  "principles": {
+    "eyebrow": "principles",
+    "title": "How I think about a website",
+    "items": [
+      {
+        "n": "01",
+        "title": "The first action comes first",
+        "text": "At a burger joint, visitors want to order. At an office, they want to meet the team. I organize the page around the first thing your customer wants to do."
+      },
+      {
+        "n": "02",
+        "title": "Your brand, not mine",
+        "text": "I study your colors, fonts and tone of voice and follow the identity you already have. If you don't have one, I help create it."
+      },
+      {
+        "n": "03",
+        "title": "Works on any screen",
+        "text": "Phone first, then tablet and desktop. Readable text, easy-to-tap buttons and fast loading."
+      },
+      {
+        "n": "04",
+        "title": "Shows up when people search",
+        "text": "Title, description, link preview and sitemap set up from the start, so Google and social networks understand what you do."
+      }
+    ]
+  },
+  "process": {
+    "eyebrow": "how I work",
+    "title": "Simple, clear, no surprises",
+    "steps": [
+      {
+        "n": "01",
+        "cmd": "talk",
+        "title": "Conversation",
+        "text": "You share the idea and the goal. I ask the right questions and request what I need: logo, photos, menu, copy."
+      },
+      {
+        "n": "02",
+        "cmd": "proposal",
+        "title": "Proposal",
+        "text": "Scope, deadline and price in writing, before any code. No fine print."
+      },
+      {
+        "n": "03",
+        "cmd": "build",
+        "title": "Development",
+        "text": "You follow previews along the way and ask for changes while there is still time."
+      },
+      {
+        "n": "04",
+        "cmd": "deploy",
+        "title": "Delivery and support",
+        "text": "Site live, set up for Google, with guidance so you can use it. Small tweaks right after delivery."
+      }
+    ],
+    "video": {
+      "aria": "Animation: a terminal types macedev new site and the lines rearrange into the Macedev symbol.",
+      "play": "Play animation",
+      "pause": "Pause animation"
+    }
+  },
+  "about": {
+    "eyebrow": "about",
+    "title": "Who is behind Macedev",
+    "p1": "I'm Lucas Macêdo, from Parelhas, Brazil. I'm finishing the technical course in Computer Science at IFSertãoPB, Santa Luzia Campus, and I learn by building: everything I make is public on GitHub.",
+    "p2": "I work directly with you, no middlemen. My priority is to deliver something simple to use, good to look at and fairly priced.",
+    "tabClient": "For your business",
+    "tabDev": "For developers",
+    "tabsLabel": "Choose how to read",
+    "client": [
+      "Plain conversation, no jargon.",
+      "Price, deadline and scope in writing before we start.",
+      "Your site with your colors, fonts and photos.",
+      "Works on phones and shows up on Google.",
+      "Guidance so you can update what you need yourself."
+    ],
+    "devTitle": "stack and practices",
+    "devRows": [
+      {
+        "k": "Front",
+        "v": "HTML5, CSS3 and ES6 JavaScript, no framework when it isn't needed"
+      },
+      {
+        "k": "Back",
+        "v": "PHP 8 and MySQL with PDO and prepared statements"
+      },
+      {
+        "k": "Mobile",
+        "v": "Java, Android SDK 26 to 37, Material Components, WebView with Pannellum"
+      },
+      {
+        "k": "Tools",
+        "v": "Git, GitHub, VS Code, Android Studio, IntelliJ IDEA, Debian"
+      },
+      {
+        "k": "Quality",
+        "v": "Accessibility (contrast, keyboard, reduced-motion), technical SEO, Open Graph, JSON-LD, sitemap"
+      },
+      {
+        "k": "Security",
+        "v": "Server-side validation and calculation, hashed passwords, interest in cybersecurity"
+      }
+    ],
+    "fetchTitle": "lucas@macedev:~$ fetch",
+    "fetchRows": [
+      {
+        "k": "Location",
+        "v": "Parelhas, RN · Brazil"
+      },
+      {
+        "k": "School",
+        "v": "IFSertãoPB · Computer Science"
+      },
+      {
+        "k": "Langs",
+        "v": "Python · Java · JavaScript · PHP · HTML/CSS"
+      },
+      {
+        "k": "DB",
+        "v": "MySQL"
+      },
+      {
+        "k": "IDE",
+        "v": "Android Studio · VS Code · IntelliJ"
+      },
+      {
+        "k": "Age",
+        "v": "{age}"
+      },
+      {
+        "k": "Status",
+        "v": "taking projects"
+      }
+    ],
+    "gallery": {
+      "title": "In the classroom",
+      "items": [
+        {
+          "alt": "Lucas standing in front of the board and projector, teaching programming logic to a class. The students are seen from behind.",
+          "cap": "Programming logic · 28 May 2026"
+        },
+        {
+          "alt": "Lucas explaining HTML and CSS next to the projector, with computers from the lab in the foreground.",
+          "cap": "HTML and CSS · 15 June 2026"
+        }
+      ]
+    },
+    "trailTitle": "Path so far",
+    "timeline": [
+      {
+        "tag": "2024 to 2026",
+        "title": "Technical course in Computer Science",
+        "text": "IFSertãoPB, Santa Luzia Campus (formerly IFPB). Web, algorithms, databases and Android. Final project: MapsIF."
+      },
+      {
+        "tag": "Internship",
+        "title": "Escola Estadual Monsenhor Amâncio Ramalho",
+        "text": "I organized the school's files and data and gave talks about web development and algorithms."
+      },
+      {
+        "tag": "Design",
+        "title": "Canva and visual identity",
+        "text": "Graphics and Macedev's own identity: logo, colors, fonts and animations."
+      },
+      {
+        "tag": "Customer service",
+        "title": "Waiter",
+        "text": "I know the routine of the people who serve and the people who order, and I bring that into restaurant sites."
+      },
+      {
+        "tag": "Next",
+        "title": "Information Systems and Cybersecurity",
+        "text": "The plan is to study Information Systems and then graduate in Cybersecurity."
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "contact",
+    "title": "Ready to get your idea off the paper?",
+    "text": "Fill in the form and the message opens ready in WhatsApp. I usually reply the same day.",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "instagram": "Instagram",
+    "github": "GitHub",
+    "formLabel": "Get a quote",
+    "name": "Your name",
+    "namePh": "Jane Smith",
+    "type": "What do you need?",
+    "typePh": "Choose an option",
+    "types": [
+      "Website or landing page",
+      "Menu and online ordering",
+      "360° virtual tour",
+      "Android app",
+      "System with a database",
+      "Visual identity",
+      "Not sure yet, let's talk"
+    ],
+    "msg": "Tell me the idea in a few lines",
+    "msgPh": "E.g.: I run a burger place and want a site with a menu and WhatsApp ordering.",
+    "submit": "Send on WhatsApp",
+    "error": "Fill in your name and choose the project type.",
+    "waHello": "Hi, Lucas! I'm {name} and I came from the Macedev website.",
+    "waNeed": "I need: {type}."
+  },
+  "footer": {
+    "made": "Handmade with HTML, CSS and JavaScript.",
+    "rights": "All rights reserved."
+  },
+  "notFound": {
+    "title": "Page not found | Macedev",
+    "h1": "404",
+    "text": "This page doesn't exist or has moved.",
+    "cmd": "cd ~ && ls",
+    "back": "Back to home"
+  },
+  "schema": {
+    "orgDescription": "Websites, menus with online ordering, 360° virtual tours and Android apps for businesses, schools and projects.",
+    "services": [
+      "Websites and landing pages",
+      "Menu and online ordering",
+      "360° virtual tour",
+      "Android apps",
+      "Web systems with a database",
+      "Visual identity"
+    ]
+  }
+}
