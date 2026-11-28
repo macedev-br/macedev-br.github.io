@@ -1,0 +1,99 @@
+// Gera as páginas estáticas (PT na raiz, EN em /en/, ES em /es/), sitemap.xml, robots.txt, 404.html e o manifest.
+// Uso: node build.mjs     (precisa só do Node 18+; não instala nada)
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { renderPage, render404 } from "./src/page.mjs";
+
+const root = dirname(fileURLToPath(import.meta.url));
+const read = (p) => readFileSync(join(root, p), "utf8");
+const write = (p, s) => {
+  mkdirSync(dirname(join(root, p)), { recursive: true });
+  writeFileSync(join(root, p), s);
+};
+const hash = (p) => createHash("md5").update(readFileSync(join(root, p))).digest("hex").slice(0, 8);
+
+const cfg = JSON.parse(read("site.config.json"));
+// Dados pessoais que não devem ir para o GitHub ficam em site.private.json (está no .gitignore).
+if (existsSync(join(root, "site.private.json"))) {
+  const priv = JSON.parse(read("site.private.json"));
+  if (priv.birth) cfg.person.birth = priv.birth;
+}
+const base = (cfg.base || "").replace(/\/$/, "");
+cfg.siteUrl = cfg.siteUrl.replace(/\/$/, "");
+
+const order = [
+  { code: "pt", path: "/", dir: "", hreflang: "pt-BR" },
+  { code: "en", path: "/en/", dir: "en", hreflang: "en" },
+  { code: "es", path: "/es/", dir: "es", hreflang: "es" }
+];
+const content = Object.fromEntries(order.map((l) => [l.code, JSON.parse(read(`src/content/${l.code}.json`))]));
+
+// confere se os três idiomas têm as mesmas chaves (evita texto faltando)
+const keys = (o, p = "") => Object.entries(o).flatMap(([k, v]) => (v && typeof v === "object" ? (Array.isArray(v) ? [p + k + `[${v.length}]`, ...v.flatMap((x, i) => (x && typeof x === "object" ? keys(x, `${p}${k}[${i}].`) : []))] : keys(v, p + k + ".")) : [p + k]));
+const ref = new Set(keys(content.pt));
+for (const code of ["en", "es"]) {
+  const got = new Set(keys(content[code]));
+  const miss = [...ref].filter((k) => !got.has(k));
+  const extra = [...got].filter((k) => !ref.has(k));
+  if (miss.length || extra.length) {
+    console.error(`Idioma ${code}: faltando ${miss.join(", ") || "nada"}; sobrando ${extra.join(", ") || "nada"}`);
+    process.exit(1);
+  }
+}
+
+const hashes = { css: hash("assets/css/style.css"), main: hash("assets/js/main.js"), badge: hash("assets/js/badge.js"), tour: hash("assets/js/tour.js") };
+const langs = order.map((l) => ({ ...l, ogLocale: content[l.code].ogLocale, label: content[l.code].label, langName: content[l.code].langName }));
+
+for (const l of order) {
+  const t = content[l.code];
+  const url = `${cfg.siteUrl}${base}${l.path}`;
+  const rel = l.dir ? "../" : "";
+  const html = renderPage({ cfg, t, lang: l.code, langs, url, base, hashes, rel });
+  write(l.dir ? `${l.dir}/index.html` : "index.html", html);
+}
+write("404.html", render404({ cfg, t: content.pt, base, hashes }));
+
+const today = new Date().toISOString().slice(0, 10);
+const alts = langs.map((l) => `    <xhtml:link rel="alternate" hreflang="${l.hreflang}" href="${cfg.siteUrl}${base}${l.path}"/>`).join("\n") +
+  `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${cfg.siteUrl}${base}/"/>`;
+write(
+  "sitemap.xml",
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${langs.map((l) => `  <url>
+    <loc>${cfg.siteUrl}${base}${l.path}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>${l.code === "pt" ? "1.0" : "0.8"}</priority>
+${alts}
+  </url>`).join("\n")}
+</urlset>
+`
+);
+write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${cfg.siteUrl}${base}/sitemap.xml\n`);
+write(
+  "site.webmanifest",
+  JSON.stringify(
+    {
+      name: "Macedev",
+      short_name: "Macedev",
+      description: content.pt.meta.description,
+      start_url: `${base}/`,
+      scope: `${base}/`,
+      display: "browser",
+      background_color: cfg.themeColor.dark,
+      theme_color: cfg.themeColor.dark,
+      icons: [
+        { src: `${base}/assets/img/icon-192.png`, sizes: "192x192", type: "image/png" },
+        { src: `${base}/assets/img/icon-512.png`, sizes: "512x512", type: "image/png" }
+      ]
+    },
+    null,
+    2
+  ) + "\n"
+);
+// GitHub Pages: evita o processamento do Jekyll
+write(".nojekyll", "");
+console.log("ok: index.html, en/index.html, es/index.html, 404.html, sitemap.xml, robots.txt, site.webmanifest");

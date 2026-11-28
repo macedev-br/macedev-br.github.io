@@ -1,0 +1,21 @@
+# notas e prompts de uso pessoal (ficam só no seu computador)
+README.md
+PROMPTS-IMAGENS.md
+
+# dados que não devem ficar públicos (data de nascimento usada só no build)
+site.private.json
+
+# lixo de sistema e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+node_modules/
+*.zip
+*.log
+.env
+.env.*
+
+# guia pessoal de git
+GIT-PASSO-A-PASSO.md

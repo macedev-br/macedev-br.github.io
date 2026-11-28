@@ -1,0 +1,43 @@
+{
+  "_ajuda": "Edite aqui os dados que valem para o site inteiro. Depois rode: node build.mjs",
+  "siteUrl": "https://macedev-br.github.io",
+  "base": "",
+  "brand": "Macedev",
+  "person": {
+    "fullName": "Lucas Emanuel Nóbrega de Macêdo",
+    "shortName": "Lucas Macêdo",
+    "birth": "",
+    "showAge": true,
+    "city": "Parelhas",
+    "region": "RN",
+    "country": "BR"
+  },
+  "contact": {
+    "whatsapp": "558499256483",
+    "whatsappLabel": "+55 84 9925-6483",
+    "email": "macedev.contato@gmail.com",
+    "instagram": "macedev_",
+    "github": "macedev-br"
+  },
+  "links": {
+    "studaySite": "https://studay.site.je/",
+    "studayRepo": "https://github.com/macedev-br/Studay",
+    "mapsifSite": "https://macedev-br.github.io/mapsif/",
+    "mapsifApk": "https://github.com/macedev-br/mapsif/releases/latest/download/mapsif.apk",
+    "mapsifRepo": "https://github.com/macedev-br/mapsif",
+    "convertaiRepo": "https://github.com/macedev-br/convertai",
+    "guaraniRepo": "https://github.com/macedev-br/o-guarani",
+    "algoritmosRepo": "https://github.com/macedev-br/Algoritmos"
+  },
+  "seo": {
+    "googleSiteVerification": "",
+    "bingSiteVerification": ""
+  },
+  "analytics": {
+    "goatcounter": ""
+  },
+  "themeColor": {
+    "dark": "#070A08",
+    "light": "#F2F8F4"
+  }
+}
