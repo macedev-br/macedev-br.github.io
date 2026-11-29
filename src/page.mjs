@@ -22,6 +22,9 @@ const ICONS = {
   moon: `<path d="M40 28A17 17 0 1 1 20 8a13 13 0 0 0 20 20z"/>`,
   plus: `<line x1="24" y1="10" x2="24" y2="38"/><line x1="10" y1="24" x2="38" y2="24"/>`,
   minus: `<line x1="10" y1="24" x2="38" y2="24"/>`,
+  phone: `<path d="M14 7h6l3 9-4 3a25 25 0 0 0 10 10l3-4 9 3v6a4 4 0 0 1-4 4A32 32 0 0 1 10 11a4 4 0 0 1 4-4z"/>`,
+  branch: `<circle cx="14" cy="10" r="4"/><circle cx="14" cy="38" r="4"/><circle cx="35" cy="18" r="4"/><line x1="14" y1="14" x2="14" y2="34"/><path d="M35 22a10 10 0 0 1-10 10H18"/>`,
+  flip: `<path d="M8 22a16 16 0 0 1 28-8"/><polyline points="36,6 36,15 27,15"/><path d="M40 26a16 16 0 0 1-28 8"/><polyline points="12,42 12,33 21,33"/>`,
   drag: `<polyline points="14,17 8,24 14,31"/><polyline points="34,17 40,24 34,31"/><line x1="8" y1="24" x2="40" y2="24"/>`
 };
 const ic = (name, cls = "", size = 24) =>
@@ -187,19 +190,20 @@ function badge(ctx) {
                 <span>${esc(t.badge.role)}</span>
               </div>
               <div class="badge__foot mono"><span>${esc(t.badge.place)}</span><span class="status"><i aria-hidden="true"></i>${esc(t.badge.status)}</span></div>
+              <div class="badge__foot badge__flip mono" aria-hidden="true">${ic("flip", "", 14)}<span>${t.badge.backHint}</span></div>
               <div class="badge__bars" aria-hidden="true"></div>
             </div>
             <div class="badge__face badge__back" aria-hidden="true">
               <span class="badge__clip" aria-hidden="true"></span>
               <div class="badge__head"><span class="badge__logo">${SYMBOL("", 26)}<b class="mono">${t.badge.backTitle}<i>_</i></b></span></div>
               <ul class="badge__list mono">
-                <li><span>wa</span>${esc(cfg.contact.whatsappLabel)}</li>
-                <li><span>@</span>${esc(cfg.contact.email)}</li>
-                <li><span>ig</span>@${esc(cfg.contact.instagram)}</li>
-                <li><span>gh</span>${esc(cfg.contact.github)}</li>
+                <li><span class="badge__ico">${ic("phone", "", 16)}<span class="sr">WhatsApp</span></span>${esc(cfg.contact.whatsappLabel)}</li>
+                <li><span class="badge__ico">${ic("mail", "", 16)}<span class="sr">E-mail</span></span>${esc(cfg.contact.email)}</li>
+                <li><span class="badge__ico">${ic("insta", "", 16)}<span class="sr">Instagram</span></span>@${esc(cfg.contact.instagram)}</li>
+                <li><span class="badge__ico">${ic("branch", "", 16)}<span class="sr">GitHub</span></span>${esc(cfg.contact.github)}</li>
               </ul>
               <div class="badge__big mono" aria-hidden="true">&gt;_</div>
-              <div class="badge__foot mono"><span>${t.badge.backHint}</span></div>
+              <div class="badge__foot badge__flip mono">${ic("flip", "", 14)}<span>${t.badge.backHint}</span></div>
               <div class="badge__bars" aria-hidden="true"></div>
             </div>
           </div>
