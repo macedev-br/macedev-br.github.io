@@ -208,7 +208,8 @@
       "site": "Abrir o site",
       "apk": "Baixar o APK",
       "code": "Ver o código",
-      "alt": "Tela inicial do MapsIF mostrando a vista aérea do campus e os botões dos blocos A e B"
+      "alt": "Tela inicial do MapsIF no modo escuro, com a vista aérea do campus e os botões dos blocos A e B",
+      "alt2": "Visualizador 360° do MapsIF mostrando a frente da escola"
     },
     "others": {
       "title": "Mais no GitHub",
@@ -445,7 +446,6 @@
     "waNeed": "Preciso de: {type}."
   },
   "footer": {
-    "made": "Feito à mão com HTML, CSS e JavaScript.",
     "rights": "Todos os direitos reservados."
   },
   "notFound": {

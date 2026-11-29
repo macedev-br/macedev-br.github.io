@@ -208,7 +208,8 @@
       "site": "Open the site",
       "apk": "Download the APK",
       "code": "View the code",
-      "alt": "MapsIF home screen showing an aerial view of the campus and the buttons for blocks A and B"
+      "alt": "MapsIF home screen in dark mode, with an aerial view of the campus and the buttons for blocks A and B",
+      "alt2": "MapsIF 360° viewer showing the front of the school"
     },
     "others": {
       "title": "More on GitHub",
@@ -445,7 +446,6 @@
     "waNeed": "I need: {type}."
   },
   "footer": {
-    "made": "Handmade with HTML, CSS and JavaScript.",
     "rights": "All rights reserved."
   },
   "notFound": {

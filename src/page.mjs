@@ -341,9 +341,10 @@ function works(ctx) {
     <article class="case case--rev reveal">
       <div class="case__media case__media--pano">
         <div class="pano-bg" style="background-image:url('${rel}assets/img/tour/frente.webp')" aria-hidden="true"></div>
-        <figure class="phone">
-          <img src="${rel}assets/img/projects/mapsif-inicio.webp" width="540" height="1097" alt="${esc(w.mapsif.alt)}" loading="lazy" decoding="async">
-        </figure>
+        <div class="phones-duo">
+          <figure class="phone"><img src="${rel}assets/img/projects/mapsif-menu.webp" width="540" height="1097" alt="${esc(w.mapsif.alt)}" loading="lazy" decoding="async"></figure>
+          <figure class="phone phone--b"><img src="${rel}assets/img/projects/mapsif-360.webp" width="540" height="1097" alt="${esc(w.mapsif.alt2)}" loading="lazy" decoding="async"></figure>
+        </div>
       </div>
       <div class="case__body">
         <p class="tagline mono">${w.mapsif.tag}</p>
@@ -507,7 +508,7 @@ function footer(ctx) {
   const { t, cfg } = ctx;
   return `<footer class="foot">
   <div class="wrap foot__in">
-    <div class="foot__brand">${SYMBOL("foot__sym", 28)}<div><strong class="mono">macedev<span class="u">_</span></strong><span>${t.footer.made}</span></div></div>
+    <div class="foot__brand">${SYMBOL("foot__sym", 28)}<div><strong class="mono">macedev<span class="u">_</span></strong><span>${t.meta.jobTitle}</span></div></div>
     <p class="foot__copy mono">&copy; <span id="year">${new Date().getFullYear()}</span> Macedev · ${esc(cfg.person.fullName)} · ${esc(cfg.person.city)}, ${esc(cfg.person.region)}</p>
     <a class="link" href="#topo">${t.ui.backTop}${ic("arrow", "up", 18)}</a>
   </div>
