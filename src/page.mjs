@@ -63,7 +63,7 @@ function head(ctx) {
         description: t.schema.orgDescription,
         email: cfg.contact.email,
         telephone: "+" + cfg.contact.whatsapp,
-        areaServed: { "@type": "Country", name: "Brasil" },
+        areaServed: [{ "@type": "City", name: cfg.person.city }, { "@type": "AdministrativeArea", name: "Rio Grande do Norte" }, { "@type": "Country", name: "Brasil" }],
         address: { "@type": "PostalAddress", addressLocality: cfg.person.city, addressRegion: cfg.person.region, addressCountry: cfg.person.country },
         sameAs: [`https://github.com/${cfg.contact.github}`, `https://www.instagram.com/${cfg.contact.instagram}/`],
         founder: { "@id": `${cfg.siteUrl}/#person` },
