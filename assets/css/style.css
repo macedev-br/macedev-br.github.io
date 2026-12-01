@@ -486,3 +486,17 @@ html:not(.js) .badge { position: relative; margin: 24px auto; }
   .film { width: min(100%, 260px); margin-inline: auto; }
 }
 @media (max-width: 620px) { .process .steps { grid-template-columns: 1fr; } }
+
+/* ---------- cena 3D (scene.js): fica entre o fundo das seções e o conteúdo ---------- */
+.scene { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: none; }
+.has-scene .scene { display: block; }
+.has-scene .hero__in, .has-scene .stats .wrap, .has-scene .sec > .wrap, .has-scene .foot { position: relative; z-index: 1; }
+.has-scene .card, .has-scene .panel, .has-scene .tabs { background: color-mix(in srgb, var(--bg) 86%, transparent); }
+@media (min-width: 900px) {
+  @supports (backdrop-filter: blur(4px)) or (-webkit-backdrop-filter: blur(4px)) {
+    .has-scene .card, .has-scene .panel, .has-scene .tabs {
+      background: color-mix(in srgb, var(--bg) 62%, transparent);
+      -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    }
+  }
+}

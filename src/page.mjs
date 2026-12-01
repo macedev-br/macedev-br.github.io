@@ -539,12 +539,14 @@ ${process(ctx)}
 ${about(ctx)}
 ${contact(ctx)}
 </main>
+<canvas class="scene" id="scene" aria-hidden="true"></canvas>
 ${footer(ctx)}
 <div class="grain" aria-hidden="true"></div>
 <script type="application/json" id="cfg">${JSON.stringify(runtime)}</script>
 <script src="${rel}assets/js/main.js?v=${hashes.main}" defer></script>
 <script src="${rel}assets/js/badge.js?v=${hashes.badge}" defer></script>
 <script src="${rel}assets/js/tour.js?v=${hashes.tour}" defer></script>
+<script src="${rel}assets/js/scene.js?v=${hashes.scene}" defer></script>
 </body>
 </html>
 `;
