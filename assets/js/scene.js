@@ -24,7 +24,7 @@
   /* ---------- shaders ---------- */
   var VS = [
     "attribute vec4 aA; attribute vec4 aB; attribute vec2 aR;",
-    "uniform float uMix, uTime, uYaw, uPitch, uScale, uAspect, uPx, uAlpha;",
+    "uniform float uMix, uTime, uYaw, uPitch, uScale, uAspect, uPx, uAlpha, uVel;",
     "uniform vec2 uOff;",
     "varying float vA;",
     "void main(){",
@@ -33,8 +33,13 @@
     "  float burst = uMix * (1.0 - uMix) * 4.0;",
     "  vec3 dir = vec3(sin(aR.x * 12.9), cos(aR.x * 7.3), sin(aR.x * 5.1));",
     "  p += dir * burst * 0.75 * aR.y;",
-    "  p += 0.011 * vec3(sin(uTime + aR.x * 30.0), cos(uTime * 0.8 + aR.x * 20.0), sin(uTime * 0.6 + aR.x * 10.0));",
-    "  p *= uScale;",
+    "  float f = 0.9 + aR.y * 1.6;",
+    "  p += 0.038 * vec3(sin(uTime * f + aR.x * 30.0), cos(uTime * f * 0.85 + aR.x * 20.0), sin(uTime * f * 0.7 + aR.x * 10.0));",
+    "  float ang = sin(uTime * 0.9 + p.y * 2.4) * 0.07;",
+    "  p.xz = vec2(cos(ang) * p.x - sin(ang) * p.z, sin(ang) * p.x + cos(ang) * p.z);",
+    "  p += dir * uVel * 0.32 * (0.4 + aR.y);",
+    "  float sweep = pow(max(0.0, sin(p.y * 2.6 - uTime * 1.7 + p.x * 0.8)), 7.0);",
+    "  p *= uScale * (1.0 + 0.025 * sin(uTime * 1.3));",
     "  float cy = cos(uYaw), sy = sin(uYaw);",
     "  p = vec3(cy * p.x + sy * p.z, p.y, -sy * p.x + cy * p.z);",
     "  float cp = cos(uPitch), sp = sin(uPitch);",
@@ -42,9 +47,9 @@
     "  p.xy += uOff;",
     "  float w = 3.2 - p.z;",
     "  gl_Position = vec4(p.x * 2.5 / uAspect, p.y * 2.5, 0.0, w);",
-    "  gl_PointSize = max(1.0, uPx * (0.85 + aR.y * 0.7 + q.w * 0.9) * (3.2 / w));",
+    "  gl_PointSize = max(1.0, uPx * (0.85 + aR.y * 0.7 + q.w * 0.9 + sweep * 1.1) * (3.2 / w));",
     "  float depth = clamp(0.5 + (p.z + 1.0) * 0.28, 0.25, 1.0);",
-    "  vA = uAlpha * depth * (0.5 + 0.5 * q.w) * (1.0 - burst * 0.35);",
+    "  vA = uAlpha * depth * (0.5 + 0.5 * q.w + sweep * 0.5) * (0.78 + 0.22 * sin(uTime * 2.3 + aR.x * 20.0)) * (1.0 - burst * 0.35);",
     "}"
   ].join("\n");
   var FS = [
@@ -79,7 +84,7 @@
     uYaw: gl.getUniformLocation(prog, "uYaw"), uPitch: gl.getUniformLocation(prog, "uPitch"),
     uScale: gl.getUniformLocation(prog, "uScale"), uAspect: gl.getUniformLocation(prog, "uAspect"),
     uPx: gl.getUniformLocation(prog, "uPx"), uAlpha: gl.getUniformLocation(prog, "uAlpha"),
-    uOff: gl.getUniformLocation(prog, "uOff"), uCol: gl.getUniformLocation(prog, "uCol")
+    uVel: gl.getUniformLocation(prog, "uVel"), uOff: gl.getUniformLocation(prog, "uOff"), uCol: gl.getUniformLocation(prog, "uCol")
   };
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -320,14 +325,16 @@
   /* ---------- laço de desenho ---------- */
   function lerp(a, b, t) { return a + (b - a) * t; }
   function sstep(a, b, x) { var t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
-  var sY = window.pageYOffset, last = performance.now(), t0 = last, bound = -1, boundNext = -1;
+  var vel = 0, lastY = window.pageYOffset, sY = window.pageYOffset, last = performance.now(), t0 = last, bound = -1, boundNext = -1;
   var running = false, frames = 0, acc = 0, adapted = 0;
 
   function frame(now) {
     if (!running) return;
     requestAnimationFrame(frame);
     var dt = Math.min(0.05, (now - last) / 1000); last = now;
-    sY += (window.pageYOffset - sY) * (1 - Math.exp(-dt * 9));
+    var cy = window.pageYOffset;
+    vel += (Math.min(1, Math.abs(cy - lastY) / Math.max(dt, 0.008) / 2600) - vel) * (1 - Math.exp(-dt * 5)); lastY = cy;
+    sY += (cy - sY) * (1 - Math.exp(-dt * 9));
     mx += (tx - mx) * (1 - Math.exp(-dt * 4)); my += (ty - my) * (1 - Math.exp(-dt * 4));
 
     var y = sY + H * 0.45, k = 0, i;
@@ -354,7 +361,7 @@
     yaw += mx * 0.35; pitch += my * 0.14;
 
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.uniform1f(loc.uMix, mixv);
+    gl.uniform1f(loc.uMix, mixv); gl.uniform1f(loc.uVel, vel);
     gl.uniform1f(loc.uTime, (now - t0) / 1000);
     gl.uniform1f(loc.uYaw, yaw); gl.uniform1f(loc.uPitch, pitch);
     gl.uniform1f(loc.uScale, s); gl.uniform1f(loc.uAspect, aspect);
