@@ -392,7 +392,8 @@
     px = e.clientX; py = e.clientY; hasPtr = e.pointerType !== "touch";
     tx = px / (W || window.innerWidth) - 0.5; ty = py / (H || window.innerHeight) - 0.5;
   }, { passive: true });
-  window.addEventListener("pointerdown", function (e) { px = e.clientX; py = e.clientY; pulse = 1; }, { passive: true });
+  // a onda do clique é só do mouse: no celular a pessoa rola tocando na tela e o efeito atrapalharia
+  window.addEventListener("pointerdown", function (e) { if (e.pointerType === "touch" || e.pointerType === "pen") return; px = e.clientX; py = e.clientY; pulse = 1; }, { passive: true });
   document.addEventListener("mouseleave", function () { hasPtr = false; hoverEl = null; });
 
   /* ---------- laço de desenho ---------- */
