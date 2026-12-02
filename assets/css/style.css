@@ -493,10 +493,6 @@ html:not(.js) .badge { position: relative; margin: 24px auto; }
 .has-scene .hero__in, .has-scene .stats .wrap, .has-scene .sec > .wrap, .has-scene .foot { position: relative; z-index: 1; }
 .has-scene .card, .has-scene .panel, .has-scene .tabs { background: color-mix(in srgb, var(--bg) 86%, transparent); }
 @media (min-width: 900px) {
-  @supports (backdrop-filter: blur(4px)) or (-webkit-backdrop-filter: blur(4px)) {
-    .has-scene .card, .has-scene .panel, .has-scene .tabs {
-      background: color-mix(in srgb, var(--bg) 62%, transparent);
-      -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
-    }
-  }
+  /* mais vazados no desktop, sem desfoque, para a cena aparecer por trás do conteúdo */
+  .has-scene .card, .has-scene .panel, .has-scene .tabs { background: color-mix(in srgb, var(--bg) 46%, transparent); }
 }
