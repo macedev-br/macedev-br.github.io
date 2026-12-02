@@ -496,3 +496,6 @@ html:not(.js) .badge { position: relative; margin: 24px auto; }
   /* mais vazados no desktop, sem desfoque, para a cena aparecer por trás do conteúdo */
   .has-scene .card, .has-scene .panel, .has-scene .tabs { background: color-mix(in srgb, var(--bg) 46%, transparent); }
 }
+
+/* montagem ao rolar (scene.js): o elemento aparece de cima para baixo atrás da linha de pontos */
+.has-scene .sb { --p: 0; clip-path: inset(-24px -24px calc((1 - var(--p)) * 100%) -24px); }

@@ -30,6 +30,7 @@
     "uniform float uMix, uTime, uYaw, uPitch, uScale, uAspect, uPx, uAlpha, uAlphaFr, uVel, uFr, uUl, uPulse, uMs;",
     "uniform vec2 uOff, uMouse;",
     "uniform vec4 uRect;",
+    "uniform vec4 uBr[3]; uniform vec3 uBs[3]; uniform float uBf;",
     "varying float vA;",
     "float rate(float c){ if (c < 0.5) return 0.0; if (c < 1.5) return 0.35; if (c < 2.5) return 1.1; return -0.8; }",
     "vec3 spin(vec3 p, float a){ float c = cos(a), s = sin(a); return vec3(c * p.x + s * p.z, p.y, -s * p.x + c * p.z); }",
@@ -71,9 +72,31 @@
     "  float comet = max(exp(-fract(head - u) * 10.0), exp(-fract(head + 0.5 - u) * 10.0));",
     "  p = mix(p, vec3(fp, 0.0), fw);",
     "  float wq = mix(w0, 0.55, fw);",
-    // mouse: afasta e gira os pontos perto do cursor; o clique solta uma onda
+    // montagem: contorno que se desenha, linha de varredura e partículas de preenchimento sobre o elemento que está surgindo
+    "  int bi = int(floor(fract(aR.x * 3.171) * 3.0));",
+    "  vec4 br = uBr[bi]; vec3 bs = uBs[bi];",
+    "  float rk = fract(aR.x * 11.3), bw = br.z, bh = br.w, bstr = 0.0;",
+    "  vec2 bp = br.xy;",
+    "  if (rk < 0.62) {",
+    "    float s2 = u * 4.0 * (bw + bh); vec2 o;",
+    "    if (s2 < 2.0 * bw) o = vec2(-bw + s2, bh);",
+    "    else if (s2 < 2.0 * bw + 2.0 * bh) o = vec2(bw, bh - (s2 - 2.0 * bw));",
+    "    else if (s2 < 4.0 * bw + 2.0 * bh) o = vec2(bw - (s2 - 2.0 * bw - 2.0 * bh), -bh);",
+    "    else o = vec2(-bw, -bh + (s2 - 4.0 * bw - 2.0 * bh));",
+    "    bp = br.xy + o; bstr = step(u, bs.x) * bs.z;",
+    "  } else if (rk < 0.8) {",
+    "    bp = vec2(br.x - bw + u * 2.0 * bw, br.y + bh - bs.y * 2.0 * bh);",
+    "    bstr = step(0.001, bs.y) * step(bs.y, 0.999) * bs.z;",
+    "  } else {",
+    "    bp = vec2(br.x - bw + fract(aR.x * 5.7) * 2.0 * bw, br.y + bh - fract(aR.x * 9.1) * bs.y * 2.0 * bh);",
+    "    bstr = step(0.001, bs.y) * (1.0 - bs.y * 0.65) * bs.z;",
+    "  }",
+    "  bstr *= step(fract(aR.x * 7.77), uBf) * step(0.0001, bw);",
+    "  bp += 0.006 * vec2(sin(uTime * 3.1 + aR.x * 41.0), cos(uTime * 2.7 + aR.x * 29.0));",
+    "  p = mix(p, vec3(bp, (aR.y - 0.5) * 0.08), bstr);",
+    "  wq = mix(wq, 0.8, bstr);",
     "  vec2 dm = p.xy - uMouse; float dist = length(dm);",
-    "  float fm = exp(-dist * dist / 0.12) * uMs * (1.0 - fw * 0.9);",
+    "  float fm = exp(-dist * dist / 0.12) * uMs * (1.0 - fw * 0.9) * (1.0 - bstr);",
     "  vec2 nd = dm / (dist + 0.001);",
     "  p.xy += nd * fm * (0.3 + aR.y * 0.7) + vec2(-nd.y, nd.x) * fm * 0.28;",
     "  p.z += fm * (aR.y - 0.5) * 0.7;",
@@ -81,10 +104,10 @@
     "  p.xy += nd * wv * 0.5; p.z += wv * (aR.y - 0.5) * 0.5;",
     "  float w = 3.2 - p.z;",
     "  gl_Position = vec4(p.x * 2.5 / uAspect, p.y * 2.5, 0.0, w);",
-    "  gl_PointSize = max(1.0, uPx * (0.85 + aR.y * 0.7 + wq * 0.9 + sweep * 1.1 * (1.0 - fw) + comet * fw * 2.4) * (3.2 / w));",
+    "  gl_PointSize = max(1.0, uPx * (0.85 + aR.y * 0.7 + wq * 0.9 + sweep * 1.1 * (1.0 - fw) + comet * fw * 2.4 + bstr * (0.5 + step(0.62, rk) * step(rk, 0.8) * 1.2)) * (3.2 / w));",
     "  float depth = clamp(0.5 + (p.z + 1.0) * 0.28, 0.25, 1.0);",
-    "  float al = mix(uAlpha, uAlphaFr, fw);",
-    "  vA = al * depth * (0.5 + 0.5 * wq + sweep * 0.5 * (1.0 - fw) + comet * fw * 0.9) * (0.78 + 0.22 * sin(uTime * 2.3 + aR.x * 20.0)) * (1.0 - burst * 0.35);",
+    "  float al = mix(mix(uAlpha, uAlphaFr, fw), uAlphaFr, bstr);",
+    "  vA = al * depth * (0.5 + 0.5 * wq + sweep * 0.5 * (1.0 - fw) + comet * fw * 0.9 + bstr * 0.4) * (0.78 + 0.22 * sin(uTime * 2.3 + aR.x * 20.0)) * (1.0 - burst * 0.35);",
     "}"
   ].join("\n");
   var FS = [
@@ -104,19 +127,25 @@
     if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
     return s;
   }
-  var prog;
-  try {
+  var prog = null, loc = {}, bufs = [], rbuf = null, T = null;
+  var UNIFORMS = ["uMix", "uTime", "uYaw", "uPitch", "uScale", "uAspect", "uPx", "uAlpha", "uAlphaFr", "uVel", "uFr", "uUl", "uPulse", "uMs", "uOff", "uMouse", "uRect", "uCol", "uBr", "uBs", "uBf"];
+  function setupGL() {
     prog = gl.createProgram();
     gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS));
     gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
     gl.linkProgram(prog);
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
-  } catch (e) { return; }
-  gl.useProgram(prog);
-  var loc = { aA: gl.getAttribLocation(prog, "aA"), aB: gl.getAttribLocation(prog, "aB"), aR: gl.getAttribLocation(prog, "aR") };
-  ["uMix", "uTime", "uYaw", "uPitch", "uScale", "uAspect", "uPx", "uAlpha", "uAlphaFr", "uVel", "uFr", "uUl", "uPulse", "uMs", "uOff", "uMouse", "uRect", "uCol"].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
-  gl.enable(gl.BLEND);
-  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.useProgram(prog);
+    loc = { aA: gl.getAttribLocation(prog, "aA"), aB: gl.getAttribLocation(prog, "aB"), aR: gl.getAttribLocation(prog, "aR") };
+    UNIFORMS.forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    bufs = T.map(function (d) { var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); return b; });
+    rbuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, rbuf); gl.bufferData(gl.ARRAY_BUFFER, rr, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(loc.aA); gl.enableVertexAttribArray(loc.aB); gl.enableVertexAttribArray(loc.aR);
+    gl.bindBuffer(gl.ARRAY_BUFFER, rbuf); gl.vertexAttribPointer(loc.aR, 2, gl.FLOAT, false, 0, 0);
+    bound = -1; boundNext = -1;
+  }
 
   /* ---------- formas (cada uma devolve N pontos: x, y, z, peso + 2 * código de giro) ---------- */
   var seed = 20260;
@@ -286,15 +315,13 @@
     return s.finish();
   }
 
-  /* ---------- buffers ---------- */
-  var T = [gridShape(), symbolShape(), globeShape(), phoneShape(), cubesShape(), stairsShape(), ringsShape()];
+  /* ---------- dados dos buffers (enviados à GPU em setupGL) ---------- */
+  T = [gridShape(), symbolShape(), globeShape(), phoneShape(), cubesShape(), stairsShape(), ringsShape()];
   var STAGE = [0, 1, 2, 3, 4, 5, 6, 1];   // seção -> forma (o símbolo volta no contato)
-  var bufs = T.map(function (d) { var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); return b; });
   var rr = new Float32Array(N * 2);
   for (var i0 = 0; i0 < N; i0++) { rr[i0 * 2] = rnd() * 6.28318; rr[i0 * 2 + 1] = rnd(); }
-  var rbuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, rbuf); gl.bufferData(gl.ARRAY_BUFFER, rr, gl.STATIC_DRAW);
-  gl.enableVertexAttribArray(loc.aA); gl.enableVertexAttribArray(loc.aB); gl.enableVertexAttribArray(loc.aR);
-  gl.bindBuffer(gl.ARRAY_BUFFER, rbuf); gl.vertexAttribPointer(loc.aR, 2, gl.FLOAT, false, 0, 0);
+  var bound = -1, boundNext = -1;
+  try { setupGL(); } catch (e) { return; }
 
   /* ---------- poses por seção ---------- */
   // x em fração da meia-largura; y e s em unidades da cena; sp em rad por 1000 px; a = alfa
@@ -325,12 +352,17 @@
   readColor();
   window.addEventListener("macedev:theme", readColor);
 
-  var W = 0, H = 0, aspect = 1, narrow = false;
-  function resize(force) {
-    var w = window.innerWidth, h = window.innerHeight;
-    if (!force && w === W && Math.abs(h - H) < 120) return;
+  var W = 0, H = 0, aspect = 1, narrow = false, bmpW = 0, bmpH = 0;
+  function measure() {
+    var w = canvas.clientWidth || window.innerWidth, h = canvas.clientHeight || window.innerHeight;
     W = w; H = h; aspect = w / h; narrow = aspect < 0.95 || w < 760;
-    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+  }
+  function resize(force) {
+    measure();
+    // só realoca a imagem do canvas em mudança grande; pequenas (barra do navegador) só atualizam as contas
+    if (!force && W === bmpW && Math.abs(H - bmpH) < 120) return;
+    bmpW = W; bmpH = H;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     gl.viewport(0, 0, canvas.width, canvas.height);
     anchors();
   }
@@ -347,6 +379,7 @@
     frEl = FR.map(function (d) { return d ? document.querySelector(d.sel) : null; });
   }
   window.addEventListener("resize", function () { resize(false); anchors(); }, { passive: true });
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", function () { resize(false); }, { passive: true });
   window.addEventListener("load", function () { anchors(); });
   if (window.ResizeObserver) { try { new ResizeObserver(function () { anchors(); }).observe(document.body); } catch (e) {} }
 
@@ -357,7 +390,7 @@
   var hoverEl = null, hoverUl = 0, hoverAt = 0;
   window.addEventListener("pointermove", function (e) {
     px = e.clientX; py = e.clientY; hasPtr = e.pointerType !== "touch";
-    tx = px / window.innerWidth - 0.5; ty = py / window.innerHeight - 0.5;
+    tx = px / (W || window.innerWidth) - 0.5; ty = py / (H || window.innerHeight) - 0.5;
   }, { passive: true });
   window.addEventListener("pointerdown", function (e) { px = e.clientX; py = e.clientY; pulse = 1; }, { passive: true });
   document.addEventListener("mouseleave", function () { hasPtr = false; hoverEl = null; });
@@ -371,8 +404,88 @@
     if (rt - l < 24 || b - t < 16) return null;
     return [((l + rt) / 2 / W * 2 - 1) * aspect * 1.28, (1 - (t + b) / 2 / H * 2) * 1.28, (rt - l) / W * aspect * 1.28, (b - t) / H * 1.28];
   }
+  /* ---------- montagem: ao descer, títulos, cartões e imagens surgem sendo "construídos" pelos pontos ---------- */
+  var SB_SEL = ".sec h2,.card,.case,.class-photos figure,.film";
+  var pend = [], queue = [], act = [], slots = [null, null, null], nextStart = 0, sbIO = null, sweepAt = 0;
+  var BR = new Float32Array(12), BS = new Float32Array(9);
+  function rawWorld(el) {
+    var r = el.getBoundingClientRect();
+    return [((r.left + r.right) / 2 / W * 2 - 1) * aspect * 1.28, (1 - (r.top + r.bottom) / 2 / H * 2) * 1.28, r.width / W * aspect * 1.28, r.height / H * 1.28];
+  }
+  function reveal(el) {
+    el.classList.remove("sb"); el.style.removeProperty("--p");
+    var i = pend.indexOf(el); if (i >= 0) pend.splice(i, 1);
+    i = queue.indexOf(el); if (i >= 0) queue.splice(i, 1);
+    if (sbIO) sbIO.unobserve(el);
+  }
+  function finishAll() {
+    act.forEach(function (b) { slots[b.slot] = null; });
+    act = []; queue = [];
+    pend.slice().forEach(reveal);
+  }
+  function initBuild() {
+    if (!("IntersectionObserver" in window)) return;
+    var vh = window.innerHeight;
+    var els = Array.prototype.slice.call(document.querySelectorAll(SB_SEL)).filter(function (el) {
+      return !(el.parentElement && el.parentElement.closest(SB_SEL)) && !el.closest(".hero") && !el.closest(".nav");
+    });
+    els.forEach(function (el) {
+      // só o que está abaixo da primeira tela: o que já aparece ao abrir fica como está
+      if (el.getBoundingClientRect().top > vh * 0.92) { el.classList.add("sb"); pend.push(el); }
+    });
+    if (!pend.length) return;
+    sbIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting || pend.indexOf(en.target) < 0 || queue.indexOf(en.target) >= 0) return;
+        sbIO.unobserve(en.target);
+        queue.push(en.target);
+      });
+      queue.sort(function (a, b) { var A = a.getBoundingClientRect(), B = b.getBoundingClientRect(); return (A.top - B.top) || (A.left - B.left); });
+    }, { rootMargin: "0px 0px -24% 0px", threshold: 0 });
+    pend.forEach(function (el) { sbIO.observe(el); });
+  }
+  function startBuild(el, now) {
+    var slot = slots.indexOf(null);
+    if (slot < 0) return false;
+    var h = el.getBoundingClientRect().height, fast = queue.length > 3 || vel > 0.55;
+    if (vel > 0.8) { reveal(el); return true; }   // rolagem muito rápida: aparece sem animação
+    el.classList.add("in");                          // o fade antigo (.reveal) também libera o elemento
+    var b = { el: el, slot: slot, t0: now, dur: Math.min(1.5, 0.75 + h / 1500) * (fast ? 0.65 : 1) * 1000 };
+    slots[slot] = b; act.push(b);
+    return true;
+  }
+  function updateBuilds(now) {
+    var i, b;
+    while (queue.length && now >= nextStart && slots.indexOf(null) >= 0) {
+      var el = queue.shift();
+      if (startBuild(el, now)) nextStart = now + 120;
+    }
+    BR.fill(0); BS.fill(0);
+    for (i = act.length - 1; i >= 0; i--) {
+      b = act[i];
+      var T = (now - b.t0) / b.dur;
+      if (T >= 1 || now - b.t0 > 4000) { slots[b.slot] = null; act.splice(i, 1); reveal(b.el); continue; }
+      var d = sstep(0, 0.32, T), sc = sstep(0.2, 0.86, T), str = T < 0.9 ? 1 : (1 - (T - 0.9) / 0.1);
+      b.el.style.setProperty("--p", sc.toFixed(3));
+      var r = rawWorld(b.el);
+      BR[b.slot * 4] = r[0]; BR[b.slot * 4 + 1] = r[1]; BR[b.slot * 4 + 2] = r[2]; BR[b.slot * 4 + 3] = r[3];
+      BS[b.slot * 3] = d; BS[b.slot * 3 + 1] = sc; BS[b.slot * 3 + 2] = str;
+    }
+    // elementos que ficaram para trás (pulo por link do menu, rolagem rápida): aparecem na hora
+    if (now - sweepAt > 350 && pend.length) {
+      sweepAt = now;
+      var vh = H;
+      pend.slice().forEach(function (el) {
+        var rc = el.getBoundingClientRect();
+        if (rc.bottom < -10 && !slots.some(function (x) { return x && x.el === el; })) reveal(el);
+        else if (rc.top < vh * 0.5 && queue.indexOf(el) < 0 && !slots.some(function (x) { return x && x.el === el; })) { if (sbIO) sbIO.unobserve(el); queue.push(el); }
+      });
+    }
+    return act.length > 0;
+  }
+
   var cur = [0, 0, 0.5, 0.5], curF = 0, curUl = 0;
-  var vel = 0, lastY = window.pageYOffset, sY = window.pageYOffset, last = performance.now(), t0 = last, bound = -1, boundNext = -1;
+  var vel = 0, lastY = window.pageYOffset, sY = window.pageYOffset, last = performance.now(), t0 = last;
   var running = false, frames = 0, acc = 0, adapted = 0;
 
   function frame(now) {
@@ -407,9 +520,10 @@
     yaw += mx * 0.35; pitch += my * 0.14;
 
     /* --- elemento da página que os pontos contornam: o da seção ou o que está sob o mouse --- */
-    if (fine && hasPtr && now - hoverAt > 90) {
+    var useHover = fine && hasPtr, useFocus = !fine;   // no toque, o elemento na linha de leitura faz o papel do mouse
+    if ((useHover || useFocus) && now - hoverAt > (useFocus ? 140 : 90)) {
       hoverAt = now;
-      var e = document.elementFromPoint(px, py), h = e && e.closest ? e.closest(HOVER_SEL) : null;
+      var e = document.elementFromPoint(useFocus ? W / 2 : px, useFocus ? H * 0.58 : py), h = e && e.closest ? e.closest(HOVER_SEL) : null;
       if (h && h.closest(".nav")) h = null;
       hoverEl = h; hoverUl = h && h.matches(UL_SEL) ? 1 : 0;
     }
@@ -419,10 +533,11 @@
     var tf = lerp(fa, fb, t), tgt = null, tul = 0;
     if (ra && rb) tgt = [lerp(ra[0], rb[0], t), lerp(ra[1], rb[1], t), lerp(ra[2], rb[2], t), lerp(ra[3], rb[3], t)];
     else tgt = ra || rb;
-    if (fine && hasPtr && hoverEl && hoverEl !== frEl[k] && hoverEl !== frEl[k2]) {
+    if ((useHover || useFocus) && hoverEl && hoverEl !== frEl[k] && hoverEl !== frEl[k2]) {
       var rh = elWorld(hoverEl, 6);
       if (rh) { tgt = rh; tf = Math.max(tf * 0.35, 0.42); tul = hoverUl; }
     }
+    if (!fine) tf *= 1 - Math.min(1, vel * 1.6);   // rolando rápido no celular o contorno sumiria atrás do elemento: solta e reaparece
     var kr = 1 - Math.exp(-dt * 8), kf = 1 - Math.exp(-dt * 5);
     if (tgt) { if (curF < 0.03) cur = tgt.slice(); else for (i = 0; i < 4; i++) cur[i] += (tgt[i] - cur[i]) * kr; }
     curF += (tf - curF) * kf; curUl += (tul - curUl) * kr;
@@ -442,6 +557,8 @@
     gl.uniform2f(loc.uOff, x * halfW, yy);
     gl.uniform1f(loc.uFr, curF); gl.uniform1f(loc.uUl, curUl); gl.uniform4f(loc.uRect, cur[0], cur[1], cur[2], cur[3]);
     gl.uniform2f(loc.uMouse, mwx, mwy); gl.uniform1f(loc.uMs, msm); gl.uniform1f(loc.uPulse, pulse);
+    var building = updateBuilds(now);
+    gl.uniform4fv(loc.uBr, BR); gl.uniform3fv(loc.uBs, BS); gl.uniform1f(loc.uBf, building ? 0.85 : 0);
     gl.uniform3f(loc.uCol, col[0], col[1], col[2]);
     gl.drawArrays(gl.POINTS, 0, Math.floor(N * drawFrac));
 
@@ -460,9 +577,13 @@
   function start() { if (running) return; running = true; last = performance.now(); requestAnimationFrame(frame); }
   function stop() { running = false; }
   document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else start(); });
-  canvas.addEventListener("webglcontextlost", function (e) { e.preventDefault(); stop(); root.classList.remove("has-scene"); });
+  canvas.addEventListener("webglcontextlost", function (e) { e.preventDefault(); stop(); finishAll(); root.classList.remove("has-scene"); });
+  canvas.addEventListener("webglcontextrestored", function () {
+    try { setupGL(); readColor(); resize(true); root.classList.add("has-scene"); start(); } catch (err) {}
+  });
 
   resize(true);
   root.classList.add("has-scene");
+  initBuild();
   start();
 })();
