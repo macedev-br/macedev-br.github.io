@@ -43,8 +43,11 @@ for (const code of ["en", "es"]) {
   }
 }
 
-const hashes = { css: hash("assets/css/style.css"), main: hash("assets/js/main.js"), badge: hash("assets/js/badge.js"), tour: hash("assets/js/tour.js"), scene: hash("assets/js/scene.js") };
+const hashes = { css: hash("assets/css/style.css"), main: hash("assets/js/main.js"), badge: hash("assets/js/badge.js"), tour: hash("assets/js/tour.js"), scene: hash("assets/js/scene.js"), trajectory: hash("assets/js/trajectory.js") };
 const langs = order.map((l) => ({ ...l, ogLocale: content[l.code].ogLocale, label: content[l.code].label, langName: content[l.code].langName }));
+
+const trajectoryPaths = Object.fromEntries(order.map((l) => [l.code, `${l.path}trajetoria/`.replace(/\/\//g, "/")]));
+const trajectoryLangHrefs = Object.fromEntries(order.map((l) => [l.code, `${cfg.siteUrl}${base}${trajectoryPaths[l.code]}`]));
 
 for (const l of order) {
   const t = content[l.code];
@@ -52,22 +55,48 @@ for (const l of order) {
   const rel = l.dir ? "../" : "";
   const html = renderPage({ cfg, t, lang: l.code, langs, url, base, hashes, rel });
   write(l.dir ? `${l.dir}/index.html` : "index.html", html);
+
+  const trajUrl = `${cfg.siteUrl}${base}${trajectoryPaths[l.code]}`;
+  const trajRel = l.dir ? "../../" : "../";
+  const trajHtml = renderPage({
+    cfg, t, lang: l.code, langs, url: trajUrl, base, hashes, rel: trajRel,
+    pageType: "trajectory", pageMeta: t.trajectoryPage.meta,
+    pagePaths: trajectoryPaths, pageLangHrefs: trajectoryLangHrefs,
+    homePath: "../"
+  });
+  write(`${l.dir ? `${l.dir}/` : ""}trajetoria/index.html`, trajHtml);
 }
 write("404.html", render404({ cfg, t: content.pt, base, hashes }));
 
 const today = new Date().toISOString().slice(0, 10);
-const alts = langs.map((l) => `    <xhtml:link rel="alternate" hreflang="${l.hreflang}" href="${cfg.siteUrl}${base}${l.path}"/>`).join("\n") +
-  `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${cfg.siteUrl}${base}/"/>`;
+const pageDefs = [
+  { path: "/", priority: "1.0" },
+  { path: "/en/", priority: "0.8" },
+  { path: "/es/", priority: "0.8" },
+  { path: "/trajetoria/", priority: "0.7" },
+  { path: "/en/trajetoria/", priority: "0.6" },
+  { path: "/es/trajetoria/", priority: "0.6" }
+];
+function altsFor(current) {
+  const group = current.includes("/trajetoria/")
+    ? ["/trajetoria/", "/en/trajetoria/", "/es/trajetoria/"]
+    : ["/", "/en/", "/es/"];
+  const lines = group.map((href, i) =>
+    `    <xhtml:link rel="alternate" hreflang="${["pt-BR", "en", "es"][i]}" href="${cfg.siteUrl}${base}${href}"/>`
+  );
+  lines.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${cfg.siteUrl}${base}/"/>`);
+  return lines.join("\n");
+}
 write(
   "sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${langs.map((l) => `  <url>
-    <loc>${cfg.siteUrl}${base}${l.path}</loc>
+${pageDefs.map((p) => `  <url>
+    <loc>${cfg.siteUrl}${base}${p.path}</loc>
     <lastmod>${today}</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>${l.code === "pt" ? "1.0" : "0.8"}</priority>
-${alts}
+    <priority>${p.priority}</priority>
+${altsFor(p.path)}
   </url>`).join("\n")}
 </urlset>
 `
@@ -96,4 +125,4 @@ write(
 );
 // GitHub Pages: evita o processamento do Jekyll
 write(".nojekyll", "");
-console.log("ok: index.html, en/index.html, es/index.html, 404.html, sitemap.xml, robots.txt, site.webmanifest");
+console.log("ok: index.html, en/index.html, es/index.html, trajetoria/index.html, en/trajetoria/index.html, es/trajetoria/index.html, 404.html, sitemap.xml, robots.txt, site.webmanifest");

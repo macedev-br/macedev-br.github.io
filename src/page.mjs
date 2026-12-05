@@ -1,5 +1,7 @@
-// Gera o HTML de uma página (um idioma). Layout aqui, textos em src/content/*.json
+// Gera o HTML das páginas por idioma. Textos em src/content/*.json.
 // Os textos dos JSON são do próprio site, então entram como HTML (permite <em>).
+
+import { trajectorySection } from "./sections/trajectory.mjs";
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
@@ -37,13 +39,15 @@ const ext = (t) => `<span class="sr">(${esc(t.ui.external)})</span>`;
 
 /* ---------- peças ---------- */
 function head(ctx) {
-  const { cfg, t, lang, langs, url, base, hashes, rel } = ctx;
+  const { cfg, t, lang, langs, url, base, hashes, rel, pageMeta = t.meta } = ctx;
   const abs = (p) => cfg.siteUrl + base + p;
   const ogImg = abs("/assets/img/og-cover.png");
   const alt = langs
-    .map((l) => `<link rel="alternate" hreflang="${l.hreflang}" href="${cfg.siteUrl}${base}${l.path}">`)
+    .map((l) => `<link rel="alternate" hreflang="${l.hreflang}" href="${cfg.siteUrl}${base}${ctx.pagePaths?.[l.code] || l.path}">`)
     .join("\n  ");
   const others = langs.filter((l) => l.code !== lang).map((l) => `<meta property="og:locale:alternate" content="${l.ogLocale}">`).join("\n  ");
+  const pageUrl = url;
+  const schemaUrl = `${cfg.siteUrl}${base}/`;
 
   const ld = {
     "@context": "https://schema.org",
@@ -51,7 +55,7 @@ function head(ctx) {
       {
         "@type": "WebSite",
         "@id": `${cfg.siteUrl}/#website`,
-        url: `${cfg.siteUrl}${base}/`,
+        url: schemaUrl,
         name: cfg.brand,
         inLanguage: t.htmlLang,
         publisher: { "@id": `${cfg.siteUrl}/#org` }
@@ -60,7 +64,7 @@ function head(ctx) {
         "@type": "ProfessionalService",
         "@id": `${cfg.siteUrl}/#org`,
         name: cfg.brand,
-        url: `${cfg.siteUrl}${base}/`,
+        url: schemaUrl,
         logo: abs("/assets/img/icon-512.png"),
         image: ogImg,
         description: t.schema.orgDescription,
@@ -79,7 +83,7 @@ function head(ctx) {
         name: cfg.person.fullName,
         alternateName: cfg.person.shortName,
         jobTitle: t.meta.jobTitle,
-        url: `${cfg.siteUrl}${base}/`,
+        url: schemaUrl,
         image: abs("/assets/img/lucas.webp"),
         sameAs: [`https://github.com/${cfg.contact.github}`, `https://www.instagram.com/${cfg.contact.instagram}/`],
         worksFor: { "@id": `${cfg.siteUrl}/#org` },
@@ -88,14 +92,30 @@ function head(ctx) {
       }
     ]
   };
+  const pageLd = ctx.pageType === "trajectory" ? {
+    "@context": "https://schema.org",
+    "@graph": [
+      ...ld["@graph"],
+      {
+        "@type": "WebPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: pageMeta.title,
+        description: pageMeta.description,
+        inLanguage: t.htmlLang,
+        isPartOf: { "@id": `${cfg.siteUrl}/#website` },
+        about: { "@id": `${cfg.siteUrl}/#person` }
+      }
+    ]
+  } : ld;
 
   return `<!doctype html>
 <html lang="${t.htmlLang}" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>${esc(t.meta.title)}</title>
-  <meta name="description" content="${esc(t.meta.description)}">
+  <title>${esc(pageMeta.title)}</title>
+  <meta name="description" content="${esc(pageMeta.description)}">
   <meta name="author" content="${esc(cfg.person.fullName)}">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="color-scheme" content="dark light">
@@ -109,8 +129,8 @@ function head(ctx) {
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="${esc(cfg.brand)}">
-  <meta property="og:title" content="${esc(t.meta.ogTitle)}">
-  <meta property="og:description" content="${esc(t.meta.ogDescription)}">
+  <meta property="og:title" content="${esc(pageMeta.ogTitle)}">
+  <meta property="og:description" content="${esc(pageMeta.ogDescription)}">
   <meta property="og:url" content="${url}">
   <meta property="og:image" content="${ogImg}">
   <meta property="og:image:width" content="1200">
@@ -119,8 +139,8 @@ function head(ctx) {
   <meta property="og:locale" content="${t.ogLocale}">
   ${others}
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${esc(t.meta.ogTitle)}">
-  <meta name="twitter:description" content="${esc(t.meta.ogDescription)}">
+  <meta name="twitter:title" content="${esc(pageMeta.ogTitle)}">
+  <meta name="twitter:description" content="${esc(pageMeta.ogDescription)}">
   <meta name="twitter:image" content="${ogImg}">
   <meta name="twitter:image:alt" content="${esc(t.meta.ogImageAlt)}">
 
@@ -133,22 +153,25 @@ function head(ctx) {
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="${rel}assets/css/style.css?v=${hashes.css}">
   <script>try{var k=localStorage.getItem("macedev-theme");if(k!=="light"&&k!=="dark"){k=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.dataset.theme=k}catch(e){}document.documentElement.classList.add("js")</script>
-  <script type="application/ld+json">${JSON.stringify(ld)}</script>
+  <script type="application/ld+json">${JSON.stringify(pageLd)}</script>
   ${cfg.analytics.goatcounter ? `<script data-goatcounter="https://${esc(cfg.analytics.goatcounter)}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>` : ""}
 </head>`;
 }
 
 function nav(ctx) {
   const { t, langs, lang, rel } = ctx;
-  const langHref = (l) => (l.dir ? rel + l.dir + "/index.html" : rel + "index.html");
-  const link = (id, label) => `<a href="#${id}">${label}</a>`;
+  const homePrefix = ctx.pageType ? (ctx.homePath || "../") : "";
+  const langHref = (l) => ctx.pageType
+    ? ctx.pageLangHrefs[l.code]
+    : (l.dir ? rel + l.dir + "/index.html" : rel + "index.html");
+  const link = (id, label) => `<a href="${homePrefix}#${id}">${label}</a>`;
   const langSwitch = langs
     .map((l) => `<a href="${langHref(l)}" hreflang="${l.hreflang}" lang="${l.hreflang}" ${l.code === lang ? 'aria-current="true"' : ""} title="${esc(l.langName)}">${l.label}</a>`)
     .join("");
   return `<a class="skip" href="#conteudo">${t.ui.skip}</a>
 <header class="nav" id="nav">
   <div class="wrap nav__in">
-    <a class="brand" href="#topo" aria-label="${esc(t.ui.home)}">${SYMBOL("brand__sym", 30)}<span class="brand__name mono">macedev<span class="u">_</span></span></a>
+    <a class="brand" href="${ctx.pageType ? `${ctx.homePath}index.html` : "#topo"}" aria-label="${esc(t.ui.home)}">${SYMBOL("brand__sym", 30)}<span class="brand__name mono">macedev<span class="u">_</span></span></a>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="${esc(t.ui.menuOpen)}" data-open="${esc(t.ui.menuOpen)}" data-close="${esc(t.ui.menuClose)}"><span></span><span></span></button>
     <div id="menu" class="nav__menu">
       <nav class="nav__links" aria-label="Principal">
@@ -159,7 +182,7 @@ function nav(ctx) {
         <button class="theme" type="button" id="theme" aria-label="${esc(t.ui.themeToLight)}" data-to-light="${esc(t.ui.themeToLight)}" data-to-dark="${esc(t.ui.themeToDark)}">
           <span class="theme__sun">${ic("sun", "", 20)}</span><span class="theme__moon">${ic("moon", "", 20)}</span>
         </button>
-        <a class="btn btn--sm" href="#contato">${t.nav.cta}</a>
+        <a class="btn btn--sm" href="${homePrefix}#contato">${t.nav.cta}</a>
       </div>
     </div>
   </div>
@@ -521,6 +544,7 @@ function footer(ctx) {
 
 export function renderPage(ctx) {
   const { t, cfg, hashes, rel } = ctx;
+  if (ctx.pageType === "trajectory") return renderTrajectoryPage(ctx);
   const runtime = {
     whatsapp: cfg.contact.whatsapp,
     hello: t.contact.waHello,
@@ -547,6 +571,23 @@ ${footer(ctx)}
 <script src="${rel}assets/js/badge.js?v=${hashes.badge}" defer></script>
 <script src="${rel}assets/js/tour.js?v=${hashes.tour}" defer></script>
 <script src="${rel}assets/js/scene.js?v=${hashes.scene}" defer></script>
+</body>
+</html>
+`;
+}
+
+function renderTrajectoryPage(ctx) {
+  const { t, rel, hashes } = ctx;
+  return `${head(ctx)}
+<body>
+${nav(ctx)}
+<main id="conteudo">
+${trajectorySection(ctx)}
+</main>
+${footer(ctx)}
+<div class="grain" aria-hidden="true"></div>
+<script src="${rel}assets/js/main.js?v=${hashes.main}" defer></script>
+<script src="${rel}assets/js/trajectory.js?v=${hashes.trajectory}" defer></script>
 </body>
 </html>
 `;

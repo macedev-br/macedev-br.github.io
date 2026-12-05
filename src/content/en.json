@@ -416,6 +416,35 @@
       }
     ]
   },
+  "trajectoryPage": {
+    "meta": {
+      "title": "Lucas Macêdo's journey | Macedev",
+      "description": "Explore Lucas Macêdo's journey through projects, teaching, technical education and work experience in Parelhas, Brazil.",
+      "ogTitle": "Lucas Macêdo's journey | Macedev",
+      "ogDescription": "The projects, teaching, education and experiences that led to Macedev."
+    },
+    "eyebrow": "the journey",
+    "title": "Every project opened a new path.",
+    "intro": "A timeline of projects, teaching and experiences that brought me to Macedev.",
+    "timelineEyebrow": "projects and experience",
+    "timelineTitle": "The path so far",
+    "approxPrefix": "around",
+    "nextLabel": "Next step",
+    "toConfirm": "date to confirm",
+    "projectLink": "View project",
+    "formationEyebrow": "education and experience",
+    "formationTitle": "What I learned along the way",
+    "homeCta": "Back to the home page",
+    "quoteCta": "Talk about a project",
+    "milestones": [
+      { "date": "Jul 2025", "approx": true, "title": "ConvertAí", "text": "My first independent project, built in physics class.", "link": "convertaiRepo" },
+      { "date": "Oct 2025", "approx": true, "title": "Studay", "text": "A study platform for Brazil's ENEM exam.", "link": "studaySite" },
+      { "date": "2026", "approx": true, "confirm": true, "title": "MapsIF", "text": "A 360° campus guide and final course project.", "link": "mapsifSite" },
+      { "date": "May and Jun 2026", "approx": false, "title": "Teaching", "text": "Programming logic classes (May 28, 2026) and HTML and CSS classes (June 15, 2026).", "link": "" },
+      { "date": "Nov 2026", "approx": true, "title": "Macedev goes live", "text": "The brand and this website, built from scratch.", "link": "" },
+      { "date": "", "approx": false, "title": "Next", "text": "Information Systems, followed by Cybersecurity.", "link": "" }
+    ]
+  },
   "contact": {
     "eyebrow": "contact",
     "title": "Ready to get your idea off the paper?",

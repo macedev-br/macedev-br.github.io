@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://macedev-br.github.io/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://macedev-br.github.io/"/>
@@ -12,7 +12,7 @@
   </url>
   <url>
     <loc>https://macedev-br.github.io/en/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://macedev-br.github.io/"/>
@@ -22,12 +22,42 @@
   </url>
   <url>
     <loc>https://macedev-br.github.io/es/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://macedev-br.github.io/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://macedev-br.github.io/en/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://macedev-br.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macedev-br.github.io/"/>
+  </url>
+  <url>
+    <loc>https://macedev-br.github.io/trajetoria/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://macedev-br.github.io/trajetoria/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macedev-br.github.io/en/trajetoria/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macedev-br.github.io/es/trajetoria/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macedev-br.github.io/"/>
+  </url>
+  <url>
+    <loc>https://macedev-br.github.io/en/trajetoria/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://macedev-br.github.io/trajetoria/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macedev-br.github.io/en/trajetoria/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macedev-br.github.io/es/trajetoria/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macedev-br.github.io/"/>
+  </url>
+  <url>
+    <loc>https://macedev-br.github.io/es/trajetoria/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://macedev-br.github.io/trajetoria/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macedev-br.github.io/en/trajetoria/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macedev-br.github.io/es/trajetoria/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://macedev-br.github.io/"/>
   </url>
 </urlset>

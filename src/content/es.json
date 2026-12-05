@@ -416,6 +416,35 @@
       }
     ]
   },
+  "trajectoryPage": {
+    "meta": {
+      "title": "Trayectoria de Lucas Macêdo | Macedev",
+      "description": "Conoce la trayectoria de Lucas Macêdo: proyectos, clases, formación técnica y experiencia en Parelhas, Brasil.",
+      "ogTitle": "Trayectoria de Lucas Macêdo | Macedev",
+      "ogDescription": "Los proyectos, las clases, la formación y las experiencias que dieron origen a Macedev."
+    },
+    "eyebrow": "trayectoria",
+    "title": "Cada proyecto abrió un camino nuevo.",
+    "intro": "Una línea de tiempo de proyectos, clases y experiencias que me trajeron hasta Macedev.",
+    "timelineEyebrow": "proyectos y experiencia",
+    "timelineTitle": "El camino hasta aquí",
+    "approxPrefix": "aprox.",
+    "nextLabel": "Próximo paso",
+    "toConfirm": "fecha por confirmar",
+    "projectLink": "Ver proyecto",
+    "formationEyebrow": "formación y experiencia",
+    "formationTitle": "Lo que aprendí en el camino",
+    "homeCta": "Volver a la página de inicio",
+    "quoteCta": "Conversar sobre un proyecto",
+    "milestones": [
+      { "date": "Jul 2025", "approx": true, "title": "ConvertAí", "text": "Mi primer proyecto propio, hecho en la clase de Física.", "link": "convertaiRepo" },
+      { "date": "Oct 2025", "approx": true, "title": "Studay", "text": "Plataforma de estudio para el ENEM.", "link": "studaySite" },
+      { "date": "2026", "approx": true, "confirm": true, "title": "MapsIF", "text": "Guía del campus en 360° y proyecto final del curso.", "link": "mapsifSite" },
+      { "date": "May y jun 2026", "approx": false, "title": "Clases", "text": "Clases de lógica de programación (28/05/2026) y de HTML y CSS (15/06/2026).", "link": "" },
+      { "date": "Nov 2026", "approx": true, "title": "Macedev en línea", "text": "La marca y este sitio, hechos desde cero.", "link": "" },
+      { "date": "", "approx": false, "title": "Próximo", "text": "Sistemas de Información y, después, Ciberseguridad.", "link": "" }
+    ]
+  },
   "contact": {
     "eyebrow": "contacto",
     "title": "¿Sacamos tu idea del papel?",

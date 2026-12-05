@@ -416,6 +416,35 @@
       }
     ]
   },
+  "trajectoryPage": {
+    "meta": {
+      "title": "Trajetória de Lucas Macêdo | Macedev",
+      "description": "Conheça a trajetória de Lucas Macêdo: projetos, aulas, formação técnica e experiências em Parelhas, RN.",
+      "ogTitle": "Trajetória de Lucas Macêdo | Macedev",
+      "ogDescription": "Projetos, aulas, formação e experiências que fazem parte da trajetória de Lucas Macêdo."
+    },
+    "eyebrow": "trajetória",
+    "title": "Cada projeto abriu um caminho novo.",
+    "intro": "Uma linha do tempo de projetos, ensino e experiências que me trouxeram até a Macedev.",
+    "timelineEyebrow": "projetos e experiências",
+    "timelineTitle": "O caminho até aqui",
+    "approxPrefix": "cerca de",
+    "nextLabel": "Próximo passo",
+    "toConfirm": "data a confirmar",
+    "projectLink": "Ver projeto",
+    "formationEyebrow": "formação e experiência",
+    "formationTitle": "O que aprendi pelo caminho",
+    "homeCta": "Voltar à página inicial",
+    "quoteCta": "Conversar sobre um projeto",
+    "milestones": [
+      { "date": "Jul 2025", "approx": true, "title": "ConvertAí", "text": "Primeiro projeto autoral, feito na aula de Física.", "link": "convertaiRepo" },
+      { "date": "Out 2025", "approx": true, "title": "Studay", "text": "Plataforma de estudos para o ENEM.", "link": "studaySite" },
+      { "date": "2026", "approx": true, "confirm": true, "title": "MapsIF", "text": "Guia do campus em 360°, projeto de conclusão do curso.", "link": "mapsifSite" },
+      { "date": "Mai e jun 2026", "approx": false, "title": "Aulas", "text": "Aulas de lógica de programação (28/05/2026) e de HTML e CSS (15/06/2026).", "link": "" },
+      { "date": "Nov 2026", "approx": true, "title": "Macedev no ar", "text": "A marca e este site, feitos do zero.", "link": "siteUrl" },
+      { "date": "", "approx": false, "title": "Próximo", "text": "Sistemas de Informação e, depois, Cibersegurança.", "link": "" }
+    ]
+  },
   "contact": {
     "eyebrow": "contato",
     "title": "Vamos tirar sua ideia do papel?",
