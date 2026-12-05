@@ -1,0 +1,20 @@
+* text=auto eol=lf
+
+# Conteúdo binário: imagens, fontes e vídeos
+*.avif binary
+*.gif binary
+*.ico binary
+*.jpeg binary
+*.jpg binary
+*.mp3 binary
+*.mp4 binary
+*.ogg binary
+*.otf binary
+*.png binary
+*.svg binary
+*.ttf binary
+*.wav binary
+*.webm binary
+*.webp binary
+*.woff binary
+*.woff2 binary
