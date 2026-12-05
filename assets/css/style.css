@@ -32,8 +32,8 @@
   --amber: #8A5200;
   --on-green: #FFFFFF;
   --nav-bg: rgba(246, 242, 233, .78);
-  --dots: .16;
-  --grain: .05;
+  --dots: .07;
+  --grain: .025;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -48,8 +48,8 @@
   --amber: #F2B958;
   --on-green: #07120B;
   --nav-bg: rgba(10, 20, 14, .86);
-  --dots: .2;
-  --grain: .09;
+  --dots: .09;
+  --grain: .05;
   --paper:#0E1511; --paper2:#142019; --card:#142019; --ink:#E6F2EA; --ink2:#93AB9D;
   --line:#274033; --forest:#123B29; --forest2:#1A563B; --green:#2CE46B; --greenD:#17A04C; --amber:#F2B958;
 }
@@ -771,6 +771,38 @@ html:not(.js) .badge { position: relative; margin: 24px auto; }
   .talk-v4{border-radius:32px 32px 0 0;padding:90px 0 80px}
   .opts{grid-template-columns:1fr}.talk__card{padding:24px 18px 28px}.mascot{width:104px}.back{white-space:nowrap}.go{padding:0 18px;white-space:nowrap;font-size:.95rem}.say{max-width:none}
 }
+
+/* ---------- ajustes de sobreposição, contraste e recorte ---------- */
+.has-scene main > section{position:relative;z-index:1}
+.scene{z-index:0}
+.stage{overflow:visible}
+.stage__in{overflow:hidden}
+.mascot-hero{left:3%;bottom:7%;width:14%;z-index:4}
+.about-v4{overflow:visible}
+.sticker{right:-8px;top:30%;width:84px}
+
+/* cartões claros fixos: o tema escuro não pode apagar o texto deles */
+.badge__face{color:#15241B}
+.badge__top,.badge__role,.badge__row,.badge__flipt{color:#5E6A61}
+.badge__name,.badge__row code,.badge__list li{color:#15241B}
+.badge__top b{color:#0E3B2B}
+.badge__stat{color:#0B5A2A}
+.badge__list li>span:last-child{color:#15241B}
+.mini__win{color:#15241B}
+.mini__body b{color:#15241B}
+.mini__body span{color:#5E6A61}
+.biz button{color:#5E6A61}
+.biz button[aria-pressed="true"]{color:#fff}
+.hero-v4 .eyebrow{color:#5E6A61}
+.talk__card{background:#fff;border-color:#E2DBCA;color:#15241B}
+.say{background:#F6F2E9;color:#15241B}
+.sum,.field input,.field textarea{color:#15241B}
+.opt{color:#15241B;background:#fff}
+.opt small{color:#5E6A61}
+.back{color:#5E6A61}
+.go{background:#2CE46B;color:#06210f}
+.go[disabled]{background:#E6E0CF;color:#6E6A5E;box-shadow:0 4px 0 #D8D1BC}
+:root[data-theme="dark"] .statement .w2{color:rgba(230,242,234,.2)}
 
 /* ---------- página Trajetória ---------- */
 .journey-hero { padding-top: 84px; padding-bottom: 64px; }

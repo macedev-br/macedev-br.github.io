@@ -100,14 +100,19 @@
   var sp = document.querySelector(".statement p"), sw = [];
   if (sp && !reduce) {
     sp.setAttribute("aria-label", sp.textContent.replace(/\s+/g, " ").trim());
-    var colorOf = function (n) {
+    var dark = root.dataset.theme === "dark";
+    var toneOf = function (n) {
       var c = n;
       while (c && c !== sp) {
-        if (c.tagName === "EM") return "var(--forest)";
-        if (c.tagName === "SPAN") return "#6E7A70";
+        if (c.tagName === "EM") return "em";
+        if (c.tagName === "SPAN") return "span";
         c = c.parentNode;
       }
-      return "var(--ink)";
+      return "ink";
+    };
+    var colorFor = function (tone) {
+      if (dark) return tone === "em" ? "#7FE3A4" : tone === "span" ? "#93AB9D" : "#E6F2EA";
+      return tone === "em" ? "#0E3B2B" : tone === "span" ? "#5E6A61" : "#15241B";
     };
     var walk = function (el) {
       [].slice.call(el.childNodes).forEach(function (n) {
@@ -119,8 +124,9 @@
             var w = document.createElement("span");
             w.className = "w2";
             w.setAttribute("aria-hidden", "true");
+            w.dataset.tone = toneOf(n);
             w.textContent = part;
-            w.style.setProperty("--c", colorOf(n));
+            w.style.setProperty("--c", colorFor(w.dataset.tone));
             sw.push(w);
             f.appendChild(w);
           });
@@ -131,6 +137,10 @@
       });
     };
     walk(sp);
+    window.addEventListener("macedev:theme", function () {
+      dark = root.dataset.theme === "dark";
+      sw.forEach(function (w) { w.style.setProperty("--c", colorFor(w.dataset.tone)); });
+    });
   }
 
   /* ---------- um único laço de rolagem: progresso, palco, faixa, frase, scrollspy e ganchos ---------- */

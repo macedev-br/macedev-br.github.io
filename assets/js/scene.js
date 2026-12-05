@@ -18,7 +18,7 @@
   /* ---------- aparelho: quantos pontos e que resolução ---------- */
   var weak = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (navigator.deviceMemory && navigator.deviceMemory <= 2);
   var small = Math.min(window.innerWidth, window.innerHeight) < 600;
-  var N = weak || small ? 2200 : 4200;
+  var N = weak || small ? 1200 : 2400;
   var dprCap = weak ? 1 : 1.75;
   var dpr = Math.min(window.devicePixelRatio || 1, dprCap);
   var drawFrac = 1;
@@ -96,9 +96,9 @@
     "  p = mix(p, vec3(bp, (aR.y - 0.5) * 0.08), bstr);",
     "  wq = mix(wq, 0.8, bstr);",
     "  vec2 dm = p.xy - uMouse; float dist = length(dm);",
-    "  float fm = exp(-dist * dist / 0.12) * uMs * (1.0 - fw * 0.9) * (1.0 - bstr);",
+    "  float fm = exp(-dist * dist / 0.022) * uMs * (1.0 - fw * 0.9) * (1.0 - bstr);",
     "  vec2 nd = dm / (dist + 0.001);",
-    "  p.xy += nd * fm * (0.3 + aR.y * 0.7) + vec2(-nd.y, nd.x) * fm * 0.28;",
+    "  p.xy += nd * fm * (0.16 + aR.y * 0.34) + vec2(-nd.y, nd.x) * fm * 0.14;",
     "  p.z += fm * (aR.y - 0.5) * 0.7;",
     "  float rr = (1.0 - uPulse) * 1.7, wv = exp(-pow((dist - rr) * 3.2, 2.0)) * uPulse;",
     "  p.xy += nd * wv * 0.5; p.z += wv * (aR.y - 0.5) * 0.5;",
@@ -536,7 +536,7 @@
     else tgt = ra || rb;
     if ((useHover || useFocus) && hoverEl && hoverEl !== frEl[k] && hoverEl !== frEl[k2]) {
       var rh = elWorld(hoverEl, 6);
-      if (rh) { tgt = rh; tf = Math.max(tf * 0.35, 0.42); tul = hoverUl; }
+      if (rh) { tgt = rh; tf = Math.max(tf * 0.25, 0.26); tul = hoverUl; }
     }
     if (!fine) tf *= 1 - Math.min(1, vel * 1.6);   // rolando rápido no celular o contorno sumiria atrás do elemento: solta e reaparece
     var kr = 1 - Math.exp(-dt * 8), kf = 1 - Math.exp(-dt * 5);
