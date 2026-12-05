@@ -29,7 +29,10 @@
   function requestUpdate() {
     if (!frame) frame = requestAnimationFrame(update);
   }
-  window.addEventListener("scroll", requestUpdate, { passive: true });
-  window.addEventListener("resize", requestUpdate);
+  if (window.macedevScroll) window.macedevScroll.add(update);
+  else {
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate);
+  }
   update();
 })();

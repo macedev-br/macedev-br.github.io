@@ -2,6 +2,7 @@
 // Os textos dos JSON são do próprio site, então entram como HTML (permite <em>).
 
 import { trajectorySection } from "./sections/trajectory.mjs";
+import { lumosDefs, progressBar } from "./sections/base.mjs";
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
@@ -148,9 +149,7 @@ function head(ctx) {
   <link rel="apple-touch-icon" href="${rel}assets/img/apple-touch-icon.png">
   <link rel="manifest" href="${rel}site.webmanifest">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap">
+  <link rel="preload" href="${rel}assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${rel}assets/css/style.css?v=${hashes.css}">
   <script>try{var k=localStorage.getItem("macedev-theme");if(k!=="light"&&k!=="dark"){k=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.dataset.theme=k}catch(e){}document.documentElement.classList.add("js")</script>
   <script type="application/ld+json">${JSON.stringify(pageLd)}</script>
@@ -552,6 +551,8 @@ export function renderPage(ctx) {
   };
   return `${head(ctx)}
 <body>
+${lumosDefs()}
+${progressBar()}
 ${nav(ctx)}
 <main id="conteudo">
 ${hero(ctx)}
@@ -580,6 +581,8 @@ function renderTrajectoryPage(ctx) {
   const { t, rel, hashes } = ctx;
   return `${head(ctx)}
 <body>
+${lumosDefs()}
+${progressBar()}
 ${nav(ctx)}
 <main id="conteudo">
 ${trajectorySection(ctx)}
@@ -603,7 +606,7 @@ export function render404(ctx) {
   <title>${esc(t.notFound.title)}</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="${base}/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap">
+  <link rel="preload" href="${base}/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${base}/assets/css/style.css?v=${hashes.css}">
   <script>try{var k=localStorage.getItem("macedev-theme");if(k!=="light"&&k!=="dark"){k=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.dataset.theme=k}catch(e){}document.documentElement.classList.add("js")</script>
 </head>
