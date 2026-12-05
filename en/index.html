@@ -41,8 +41,8 @@
   <link rel="manifest" href="../site.webmanifest">
 
   <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/style.css?v=328d6ea1">
-  <script>try{var k=localStorage.getItem("macedev-theme");if(k!=="light"&&k!=="dark"){k=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.dataset.theme=k}catch(e){}document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=e82cac8c">
+  <script>try{var k=localStorage.getItem("macedev-theme");if(k!=="light"&&k!=="dark"){k="light"}document.documentElement.dataset.theme=k}catch(e){}document.documentElement.classList.add("js")</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://macedev-br.github.io/#website","url":"https://macedev-br.github.io/","name":"Macedev","inLanguage":"en","publisher":{"@id":"https://macedev-br.github.io/#org"}},{"@type":"ProfessionalService","@id":"https://macedev-br.github.io/#org","name":"Macedev","url":"https://macedev-br.github.io/","logo":"https://macedev-br.github.io/assets/img/icon-512.png","image":"https://macedev-br.github.io/assets/img/og-cover.png","description":"Websites, menus with online ordering, 360° virtual tours and Android apps for businesses, schools and projects.","email":"macedev.contato@gmail.com","telephone":"+558499256483","areaServed":[{"@type":"City","name":"Parelhas"},{"@type":"AdministrativeArea","name":"Rio Grande do Norte"},{"@type":"Country","name":"Brasil"}],"address":{"@type":"PostalAddress","addressLocality":"Parelhas","addressRegion":"RN","addressCountry":"BR"},"sameAs":["https://github.com/macedev-br","https://www.instagram.com/macedev_/"],"founder":{"@id":"https://macedev-br.github.io/#person"},"knowsLanguage":["pt-BR","en","es"],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Websites and landing pages","provider":{"@id":"https://macedev-br.github.io/#org"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Menu and online ordering","provider":{"@id":"https://macedev-br.github.io/#org"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"360° virtual tour","provider":{"@id":"https://macedev-br.github.io/#org"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Android apps","provider":{"@id":"https://macedev-br.github.io/#org"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Web systems with a database","provider":{"@id":"https://macedev-br.github.io/#org"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Visual identity","provider":{"@id":"https://macedev-br.github.io/#org"}}}]},{"@type":"Person","@id":"https://macedev-br.github.io/#person","name":"Lucas Emanuel Nóbrega de Macêdo","alternateName":"Lucas Macêdo","jobTitle":"Web and Android developer","url":"https://macedev-br.github.io/","image":"https://macedev-br.github.io/assets/img/lucas.webp","sameAs":["https://github.com/macedev-br","https://www.instagram.com/macedev_/"],"worksFor":{"@id":"https://macedev-br.github.io/#org"},"homeLocation":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":"Parelhas","addressRegion":"RN","addressCountry":"BR"}},"knowsAbout":["HTML","CSS","JavaScript","PHP","MySQL","Java","Android","Python","SEO"]}]}</script>
   <script data-goatcounter="https://macedev.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -89,117 +89,58 @@
   </div>
 </header>
 <main id="conteudo">
-<section class="hero" id="topo">
-  <div class="hero__dots" aria-hidden="true"></div>
-  <div class="wrap hero__in">
-    <div class="hero__text">
-      <p class="cmd mono"><span class="cmd__p">$</span> <span class="type" style="--n:38">macedev new site --for &quot;your business&quot;</span><span class="blk" aria-hidden="true"></span></p>
-      <h1>Websites and apps your customers <em>find</em>, <em>understand</em> and <em>use</em>.</h1>
-      <p class="lead">A menu with WhatsApp ordering, a 360° virtual tour of your space, systems with login and database. I'm Lucas, a developer from Parelhas, Brazil, and I work with you from the first sketch to the live site.</p>
-      <div class="hero__cta">
-        <a class="btn" href="#contato">Get a quote</a>
-        <a class="btn btn--ghost" href="#trabalhos">See my work</a>
-      </div>
-      <ul class="chips mono" aria-label="Destaques"><li>Responsive</li><li>Shows up on Google</li><li>360° tour</li><li>WhatsApp ordering</li></ul>
+<section class="hero-v4" id="topo">
+  <div class="wrap">
+    <span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Websites and apps for businesses in Parelhas and nearby</span>
+    <h1>Your business online, <span class="ln"><span class="serif">exactly as you</span> <span class="mark">imagined.</span></span></h1>
+    <p class="lead">I take care of the website, the online menu and the 360° tour of your space. You tell me the idea, I show it ready.</p>
+    <div class="hero__cta">
+      <a class="pill pill--dark" href="#conversa">Get a quote</a>
+      <a class="link" href="#servicos">See what I do <span>›</span></a>
     </div>
-    <div class="hero__badge">
-      <div class="badge-stage" id="badge-stage">
-        <canvas class="strap" id="strap" aria-hidden="true"></canvas>
-        <div class="badge" id="badge" role="button" tabindex="0" aria-pressed="false" aria-label="Interactive badge of Lucas Macêdo. Drag to swing it, click or press Enter to flip it.">
-          <div class="badge__inner">
-            <div class="badge__face badge__front">
-              <span class="badge__clip" aria-hidden="true"></span>
-              <div class="badge__head">
-                <span class="badge__logo"><svg class="sym " viewBox="0 0 76 64" width="26" height="22" aria-hidden="true" focusable="false" ><polygon points="0,64 0,0 13,0 29,22 45,0 58,0 58,36 46,36 46,16 29,40 12,16 12,64"/><polyline points="50,43 60,51 50,59" fill="none" stroke-width="6"/><line x1="64" y1="61" x2="76" y2="61" stroke-width="6"/></svg><b class="mono">macedev<i>_</i></b></span>
-                <span class="badge__tag mono">DEV</span>
-              </div>
-              <figure class="badge__photo">
-                <img src="../assets/img/lucas.webp" width="840" height="923" alt="Lucas Macêdo" draggable="false" decoding="async">
-                <span class="badge__dots" aria-hidden="true"></span>
-                <span class="br br--tl" aria-hidden="true"></span><span class="br br--tr" aria-hidden="true"></span><span class="br br--bl" aria-hidden="true"></span><span class="br br--br" aria-hidden="true"></span>
-                <figcaption class="mono">ID MCD-0001</figcaption>
-              </figure>
-              <div class="badge__who">
-                <strong>Lucas Macêdo</strong>
-                <span>Web and Android developer</span>
-              </div>
-              <div class="badge__foot mono"><span>Parelhas, Brazil</span><span class="status"><i aria-hidden="true"></i>taking projects</span></div>
-              <div class="badge__foot badge__flip mono" aria-hidden="true"><svg class="ic " viewBox="0 0 48 48" width="14" height="14" aria-hidden="true" focusable="false"><path d="M8 22a16 16 0 0 1 28-8"/><polyline points="36,6 36,15 27,15"/><path d="M40 26a16 16 0 0 1-28 8"/><polyline points="12,42 12,33 21,33"/></svg><span>click to flip</span></div>
-              <div class="badge__bars" aria-hidden="true"></div>
-            </div>
-            <div class="badge__face badge__back" aria-hidden="true">
-              <span class="badge__clip" aria-hidden="true"></span>
-              <div class="badge__head"><span class="badge__logo"><svg class="sym " viewBox="0 0 76 64" width="26" height="22" aria-hidden="true" focusable="false" ><polygon points="0,64 0,0 13,0 29,22 45,0 58,0 58,36 46,36 46,16 29,40 12,16 12,64"/><polyline points="50,43 60,51 50,59" fill="none" stroke-width="6"/><line x1="64" y1="61" x2="76" y2="61" stroke-width="6"/></svg><b class="mono">contact<i>_</i></b></span></div>
-              <ul class="badge__list mono">
-                <li><span class="badge__ico"><svg class="ic " viewBox="0 0 48 48" width="16" height="16" aria-hidden="true" focusable="false"><path d="M14 7h6l3 9-4 3a25 25 0 0 0 10 10l3-4 9 3v6a4 4 0 0 1-4 4A32 32 0 0 1 10 11a4 4 0 0 1 4-4z"/></svg><span class="sr">WhatsApp</span></span>+55 84 9925-6483</li>
-                <li><span class="badge__ico"><svg class="ic " viewBox="0 0 48 48" width="16" height="16" aria-hidden="true" focusable="false"><rect class="d" pathLength="1" x="4" y="10" width="40" height="28" rx="4"/><polyline class="d" pathLength="1" points="5,13 24,28 43,13"/></svg><span class="sr">E-mail</span></span>macedev.contato@gmail.com</li>
-                <li><span class="badge__ico"><svg class="ic " viewBox="0 0 48 48" width="16" height="16" aria-hidden="true" focusable="false"><rect class="d" pathLength="1" x="6" y="6" width="36" height="36" rx="10"/><circle class="d" pathLength="1" cx="24" cy="24" r="8"/><line x1="34.5" y1="13.5" x2="34.6" y2="13.5"/></svg><span class="sr">Instagram</span></span>@macedev_</li>
-                <li><span class="badge__ico"><svg class="ic " viewBox="0 0 48 48" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="14" cy="10" r="4"/><circle cx="14" cy="38" r="4"/><circle cx="35" cy="18" r="4"/><line x1="14" y1="14" x2="14" y2="34"/><path d="M35 22a10 10 0 0 1-10 10H18"/></svg><span class="sr">GitHub</span></span>macedev-br</li>
-              </ul>
-              <div class="badge__big mono" aria-hidden="true">&gt;_</div>
-              <div class="badge__foot badge__flip mono"><svg class="ic " viewBox="0 0 48 48" width="14" height="14" aria-hidden="true" focusable="false"><path d="M8 22a16 16 0 0 1 28-8"/><polyline points="36,6 36,15 27,15"/><path d="M40 26a16 16 0 0 1-28 8"/><polyline points="12,42 12,33 21,33"/></svg><span>click to flip</span></div>
-              <div class="badge__bars" aria-hidden="true"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <p class="badge-hint mono" id="badge-hint"><svg class="ic " viewBox="0 0 48 48" width="18" height="18" aria-hidden="true" focusable="false"><polyline points="14,17 8,24 14,31"/><polyline points="34,17 40,24 34,31"/><line x1="8" y1="24" x2="40" y2="24"/></svg><span>Drag the badge. Click to flip it.</span></p>
+  </div>
+  <div class="stage" id="stage">
+    <div class="stage__in">
+      <div class="win"><div class="win__bar"><i></i><i></i><i></i><b>studay.site.je</b></div><div class="win__shot"><img src="../assets/img/hero-studay.webp" width="1100" height="773" alt="Studay website, a study platform for the ENEM exam" fetchpriority="high"></div></div>
+      <div class="phone phone--b"><img src="../assets/img/hero-mapsif-360.webp" width="420" height="853" alt="" loading="lazy"></div>
+      <div class="phone"><img src="../assets/img/hero-mapsif-menu.webp" width="420" height="853" alt="MapsIF app, a 360-degree campus guide" loading="lazy"></div>
+      <span class="chip chip--1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>Shows up on Google</span><span class="chip chip--2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Orders straight to WhatsApp</span><span class="chip chip--3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3.2 3 13.8 0 17M12 3.5c-3 3.2-3 13.8 0 17"/></svg>360° tour of your space</span>
     </div>
+    <svg class="mc mascot-hero" data-mood="hello" viewBox="-16 -24 152 140" aria-hidden="true" data-mood="hello" data-track><use href="#lumos"/></svg>
   </div>
 </section>
-<section class="stats" aria-label="Números">
+<section class="marq" aria-hidden="true"><div class="marq__row" data-dir="-1"><span class="">Burger place</span><b></b><span class="s">beauty salon</span><b></b><span class="o">Clothing store</span><b></b><span class="">Bakery</span><b></b><span class="s">school</span><b></b><span class="o">Clinic</span><b></b></div><div class="marq__row" data-dir="1"><span class="">online menu</span><b></b><span class="s">360° tour</span><b></b><span class="o">Shows up on Google</span><b></b><span class="">WhatsApp orders</span><b></b><span class="s">Fast website</span><b></b></div></section>
+<section class="statement"><div class="wrap reveal"><p>A good website does <em>one</em> thing well: <span>it takes your customer to the order.</span></p></div></section>
+<section id="servicos" class="services-v4">
   <div class="wrap">
-    <dl class="stats__grid">
-      <div class="stat"><dt class="mono">528</dt><dd>real ENEM exam questions in Studay</dd></div><div class="stat"><dt class="mono">18</dt><dd>rooms in 360° in MapsIF</dd></div><div class="stat"><dt class="mono">6</dt><dd>gamification levels in Studay</dd></div><div class="stat"><dt class="mono">320 px</dt><dd>narrowest screen width tested</dd></div>
-    </dl>
-  </div>
-</section>
-<section class="sec" id="servicos">
-  <div class="wrap">
-    <header class="sec__head">
-      <p class="eyebrow mono">services</p>
-      <h2>What I can build for you</h2>
-      <p class="sec__intro">Every project starts from your brand and from what your customer wants to do first. Prices on request: you get price and deadline in writing before I start.</p>
-    </header>
-    <div class="grid grid--3">
-      <article class="card reveal">
-        <svg class="ic ic--lg" viewBox="0 0 48 48" width="56" height="56" aria-hidden="true" focusable="false"><rect class="d" pathLength="1" x="5" y="8" width="38" height="32" rx="4"/><line class="d" pathLength="1" x1="5" y1="17" x2="43" y2="17"/><polyline class="d" pathLength="1" points="13,24 18,28.5 13,33"/><line x1="22" y1="33" x2="30" y2="33"/></svg>
-        <h3>Websites and landing pages</h3>
-        <p>Business site, portfolio or campaign page. Fast, responsive and ready to show up on Google.</p>
-        <ul class="ticks"><li>Works on any screen</li><li>Nice link preview on WhatsApp and social media</li><li>Technical SEO and Search Console</li></ul>
+    <div class="sec-h reveal"><small>Services</small><h2>What I can do for your business</h2><p>Pick your type of business and see how it would look.</p></div>
+    <div class="biz reveal" id="biz" role="group" aria-label="Pick your type of business and see how it would look."><button type="button" aria-pressed="true" data-k="food">Burger place</button><button type="button" aria-pressed="false" data-k="shop">Clothing store</button><button type="button" aria-pressed="false" data-k="beauty">Beauty salon</button><button type="button" aria-pressed="false" data-k="school">School or course</button></div>
+    <div class="bento">
+      <article class="reveal scale tile t-a" style="--d:0s">
+        <div class="tag">Website and campaign page</div>
+        <h3>Your business, good-looking and easy to find.</h3>
+        <p id="ta-text">Menu, address and opening hours up front, with the order sent straight to your WhatsApp.</p>
+        <div class="mini"><div class="mini__win"><div class="mini__bar"><i></i><i></i><i></i></div>
+          <div class="mini__body"><b id="m-name">Joe Burger</b><span id="m-tag">Order today, no queue</span><u>Order on WhatsApp</u><div class="mini__lines"><i></i><i></i><i></i></div></div></div></div>
       </article>
-      <article class="card reveal">
-        <svg class="ic ic--lg" viewBox="0 0 48 48" width="56" height="56" aria-hidden="true" focusable="false"><rect class="d" pathLength="1" x="8" y="17" width="32" height="24" rx="4"/><path class="d" pathLength="1" d="M16 17v-3a8 8 0 0 1 16 0v3"/><polyline class="d" pathLength="1" points="18,26 23,30.5 18,35"/><line x1="26" y1="35" x2="31" y2="35"/></svg>
-        <h3>Menu and online ordering</h3>
-        <p>For burger joints, pizzerias and delivery. The order button is always in sight and the order arrives ready on your WhatsApp.</p>
-        <ul class="ticks"><li>Clear menu with photos</li><li>Order built and sent to WhatsApp</li><li>Address and opening hours up front</li></ul>
+      <article class="reveal scale tile t-b" style="--d:0.08s">
+        <div class="tag">WhatsApp ordering</div>
+        <h3>Your customer chooses. The message arrives ready.</h3>
+        <div class="chat"><div class="bub bub--me" id="c-me">I want 2 bacon burgers and 1 soda</div><div class="bub bub--you" id="c-you">Got it! Can you pay by PIX?</div></div>
       </article>
-      <article class="card reveal">
-        <svg class="ic ic--lg" viewBox="0 0 48 48" width="56" height="56" aria-hidden="true" focusable="false"><ellipse class="d" pathLength="1" cx="24" cy="25" rx="19" ry="8"/><circle class="d" pathLength="1" cx="24" cy="25" r="6"/><path class="d" pathLength="1" d="M10 15a19 11 0 0 1 28 0"/><polyline class="d" pathLength="1" points="36,10 39,15 33,16"/></svg>
-        <h3>360° virtual tour</h3>
-        <p>Customers step into your space before they visit. Great for restaurants, shops, schools and lodging.</p>
-        <ul class="ticks"><li>360° photos of your rooms</li><li>Switch rooms with one tap</li><li>Works on phones</li></ul>
+      <article class="reveal scale tile t-c" id="tour" style="--d:0.16s">
+        <img src="../assets/img/tour-card.webp" width="1400" height="700" loading="lazy" alt="360-degree virtual tour of the IFSertãoPB campus entrance in Santa Luzia">
+        <div class="tag">360° virtual tour</div>
+        <h3>Your space from the inside, before people arrive.</h3>
+        <span class="hint">Drag to look around</span>
       </article>
-      <article class="card reveal">
-        <svg class="ic ic--lg" viewBox="0 0 48 48" width="56" height="56" aria-hidden="true" focusable="false"><g class="phone"><rect class="d" pathLength="1" x="13" y="4" width="22" height="40" rx="4"/><line class="d" pathLength="1" x1="21" y1="38" x2="27" y2="38"/><polyline class="d" pathLength="1" points="18,16 22,19.5 18,23"/><line x1="25" y1="23" x2="30" y2="23"/></g></svg>
-        <h3>Android apps</h3>
-        <p>Apps in Java, built in Android Studio, from prototype to installable APK.</p>
-        <ul class="ticks"><li>Can work offline</li><li>Simple, direct interface</li><li>Install guide</li></ul>
-      </article>
-      <article class="card reveal">
-        <svg class="ic ic--lg" viewBox="0 0 48 48" width="56" height="56" aria-hidden="true" focusable="false"><ellipse class="d" pathLength="1" cx="24" cy="12" rx="15" ry="5.5"/><path class="d" pathLength="1" d="M9 12v24c0 3 6.7 5.5 15 5.5S39 39 39 36V12"/><path class="d" pathLength="1" d="M9 24c0 3 6.7 5.5 15 5.5S39 27 39 24"/></svg>
-        <h3>Systems with a database</h3>
-        <p>Login, sign-ups, dashboards, rankings and reports. The same technical base as Studay.</p>
-        <ul class="ticks"><li>PHP and MySQL</li><li>Protected passwords and server-side validation</li><li>Admin panel</li></ul>
-      </article>
-      <article class="card reveal">
-        <svg class="ic ic--lg" viewBox="0 0 48 48" width="56" height="56" aria-hidden="true" focusable="false"><polyline class="d" pathLength="1" points="6,38 6,10 12,10 24,26 36,10 42,10 42,24"/><polyline class="d" pathLength="1" points="30,31 36,36 30,41"/><line x1="39" y1="41" x2="44" y2="41"/></svg>
-        <h3>Visual identity and graphics</h3>
-        <p>Your site follows your brand. If you don't have one yet, I organize colors, fonts and logo into a simple kit.</p>
-        <ul class="ticks"><li>Brand kit</li><li>Social media graphics in Canva</li><li>Same look on every channel</li></ul>
+      <article class="reveal scale tile t-d" style="--d:0.24s">
+        <div class="t-d__txt"><div class="tag">Android app</div><h3>From prototype to installable app.</h3><p>It works even offline. That is how MapsIF, the campus 360° guide, was built.</p></div>
+        <div class="t-d__ph"><div class="phone"><img src="../assets/img/hero-mapsif-menu.webp" width="420" height="853" alt="" loading="lazy"></div><div class="phone"><img src="../assets/img/hero-mapsif-360.webp" width="420" height="853" alt="" loading="lazy"></div></div>
       </article>
     </div>
   </div>
+  <script type="application/json" id="biz-data">{"food":{"name":"Joe Burger","tag":"Order today, no queue","text":"Menu, address and opening hours up front, with the order sent straight to your WhatsApp.","me":"I want 2 bacon burgers and 1 soda","you":"Got it! Can you pay by PIX?"},"shop":{"name":"Parelhas Fashion","tag":"New arrivals this week","text":"A showcase with photos, sizes and a button to call you on WhatsApp.","me":"Do you have this dress in M?","you":"Yes! I will send a photo now."},"beauty":{"name":"Studio Bela","tag":"Book your slot","text":"Services, prices and booking through WhatsApp, with photos of your work.","me":"I want a haircut on Friday","you":"Friday at 3 pm is free. Deal?"},"school":{"name":"Learn+ Course","tag":"Enrollments open","text":"Classes, prices and enrollment through WhatsApp, no hassle.","me":"What class times do you have?","you":"Morning and evening. Which one?"}}</script>
 </section>
 <section class="sec sec--alt" id="tour">
   <div class="wrap tour">
@@ -345,75 +286,82 @@
     </div>
   </div>
 </section>
-<section class="sec sec--alt" id="sobre">
-  <div class="wrap about">
-    <div class="about__main">
-      <p class="eyebrow mono">about</p>
-      <h2>Who is behind Macedev</h2>
-      <p class="sec__intro">I'm Lucas Emanuel Nóbrega de Macêdo, known as Lucas Macêdo, from Parelhas, Brazil. I'm finishing the technical course in Computer Science at IFSertãoPB, Santa Luzia Campus, and I learn by building: everything I make is public on GitHub.</p>
-      <p class="sec__intro">I work directly with you, no middlemen. My priority is to deliver something simple to use, good to look at and fairly priced.</p>
-      <h3 class="subhead mono">In the classroom</h3>
-      <div class="class-photos">
-        <figure class="class-photos__wide"><img src="../assets/img/aula-logica.webp" width="1400" height="788" alt="Lucas standing in front of the board and projector, teaching programming logic to a class. The students are seen from behind." loading="lazy" decoding="async"><figcaption class="mono">Programming logic · 28 May 2026</figcaption></figure>
-        <figure class="class-photos__tall"><img src="../assets/img/aula-html.webp" width="960" height="1198" alt="Lucas explaining HTML and CSS next to the projector, with computers from the lab in the foreground." loading="lazy" decoding="async"><figcaption class="mono">HTML and CSS · 15 June 2026</figcaption></figure>
-      </div>
-      <h3 class="subhead mono">Path so far</h3>
-      <ol class="trail">
-        <li class="reveal"><span class="trail__tag mono">2024 to 2026</span><h4>Technical course in Computer Science</h4><p>IFSertãoPB, Santa Luzia Campus (formerly IFPB). Web, algorithms, databases and Android. Final project: MapsIF.</p></li>
-        <li class="reveal"><span class="trail__tag mono">Internship</span><h4>Escola Estadual Monsenhor Amâncio Ramalho</h4><p>I organized the school's files and data and gave talks about web development and algorithms.</p></li>
-        <li class="reveal"><span class="trail__tag mono">Design</span><h4>Canva and visual identity</h4><p>Graphics and Macedev's own identity: logo, colors, fonts and animations.</p></li>
-        <li class="reveal"><span class="trail__tag mono">Customer service</span><h4>Waiter</h4><p>I know the routine of the people who serve and the people who order, and I bring that into restaurant sites.</p></li>
-        <li class="reveal"><span class="trail__tag mono">Next</span><h4>Information Systems and Cybersecurity</h4><p>The plan is to study Information Systems and then graduate in Cybersecurity.</p></li>
-      </ol>
-    </div>
-    <aside class="about__side">
-      <div class="tabs" role="tablist" aria-label="Choose how to read">
-        <button type="button" role="tab" id="tab-client" aria-controls="panel-client" aria-selected="true">For your business</button>
-        <button type="button" role="tab" id="tab-dev" aria-controls="panel-dev" aria-selected="false" tabindex="-1">For developers</button>
-      </div>
-      <div class="panel" role="tabpanel" id="panel-client" aria-labelledby="tab-client">
-        <ul class="ticks ticks--lg"><li>Plain conversation, no jargon.</li><li>Price, deadline and scope in writing before we start.</li><li>Your site with your colors, fonts and photos.</li><li>Works on phones and shows up on Google.</li><li>Guidance so you can update what you need yourself.</li></ul>
-      </div>
-      <div class="panel" role="tabpanel" id="panel-dev" aria-labelledby="tab-dev" hidden>
-        <div class="term" >
-          <div class="term__bar" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div class="term__body mono">
-            <p class="term__cmd">lucas@macedev:~$ fetch</p>
-            <dl class="fetch"><div class="fetch__row"><dt>Location</dt><dd>Parelhas, RN · Brazil</dd></div><div class="fetch__row"><dt>School</dt><dd>IFSertãoPB · Computer Science</dd></div><div class="fetch__row"><dt>Langs</dt><dd>Python · Java · JavaScript · PHP · HTML/CSS</dd></div><div class="fetch__row"><dt>DB</dt><dd>MySQL</dd></div><div class="fetch__row"><dt>IDE</dt><dd>Android Studio · VS Code · IntelliJ</dd></div><div class="fetch__row"><dt>Age</dt><dd>18</dd></div><div class="fetch__row"><dt>Status</dt><dd>taking projects</dd></div></dl>
+<section class="about-v4" id="sobre">
+  <div class="wrap about__grid">
+    <div class="reveal">
+      <div class="badge-stage" id="badge-stage">
+        <span class="hook" aria-hidden="true"></span>
+        <canvas class="strap" id="strap" aria-hidden="true"></canvas>
+        <div class="badge" id="badge" role="button" tabindex="0" aria-pressed="false" aria-label="Lucas Macêdo's badge. Drag to swing, click to flip.">
+          <div class="badge__inner">
+            <div class="badge__face badge__front">
+              <div class="badge__top"><span>macedev</span><b>DEV</b></div>
+              <figure class="badge__photo"><img src="../assets/img/lucas.webp" width="840" height="923" alt="Portrait of Lucas Macêdo in a black shirt with the Macedev symbol" draggable="false"></figure>
+              <div class="badge__name">Lucas Macêdo</div>
+              <div class="badge__role">Web and Android developer</div>
+              <div class="badge__row"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Parelhas, Brazil</span><span>ID <code>MCD-0001</code></span></div>
+              <div class="badge__stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5" stroke-width="2"/><path d="m7.8 12.4 3 3 5.4-6"/></svg>taking projects</div>
+              <svg class="mc sticker" data-mood="hello" viewBox="-16 -24 152 140" aria-hidden="true" data-mood="hello" data-track><use href="#lumos"/></svg>
+            </div>
+            <div class="badge__face badge__back" aria-hidden="true">
+              <div class="badge__top"><span>contact</span><b>DEV</b></div>
+              <ul class="badge__list">
+                <li><span class="badge__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><span>+55 84 9925-6483</span></li>
+                <li><span class="badge__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span><span>macedev.contato@gmail.com</span></li>
+                <li><span class="badge__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg></span><span>@macedev_</span></li>
+                <li><span class="badge__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5.5" r="2.2"/><circle cx="6" cy="18.5" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 7.7v8.6M18 11.2c0 4-6 2.5-12 5"/></svg></span><span>github.com/macedev-br</span></li>
+              </ul>
+              <div class="badge__big" aria-hidden="true">&gt;_</div>
+              <div class="badge__flipt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg><span>click to flip</span></div>
+            </div>
           </div>
         </div>
-        <h3 class="subhead mono">stack and practices</h3>
-        <dl class="devrows"><div><dt class="mono">Front</dt><dd>HTML5, CSS3 and ES6 JavaScript, no framework when it isn't needed</dd></div><div><dt class="mono">Back</dt><dd>PHP 8 and MySQL with PDO and prepared statements</dd></div><div><dt class="mono">Mobile</dt><dd>Java, Android SDK 26 to 37, Material Components, WebView with Pannellum</dd></div><div><dt class="mono">Tools</dt><dd>Git, GitHub, VS Code, Android Studio, IntelliJ IDEA, Debian</dd></div><div><dt class="mono">Quality</dt><dd>Accessibility (contrast, keyboard, reduced-motion), technical SEO, Open Graph, JSON-LD, sitemap</dd></div><div><dt class="mono">Security</dt><dd>Server-side validation and calculation, hashed passwords, interest in cybersecurity</dd></div></dl>
       </div>
-    </aside>
+      <p class="badge-hint" id="badge-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4 15.5a1.6 1.6 0 0 1 2.6-1.8L9 16"/></svg><span>drag to swing · click to flip</span></p>
+    </div>
+    <div class="about__txt reveal">
+      <div class="sec-h"><small>About</small><h2>Who is <span class="serif">behind</span> the site.</h2></div>
+      <p>I am <strong>Lucas</strong>, from Parelhas, RN. I am finishing the technical course in Computer Science at IFSertãoPB, Santa Luzia campus, and I learn by building: everything I make is public on GitHub.</p>
+      <p>I work directly with you, no middlemen. I want to deliver something simple to use, good to look at and fairly priced.</p>
+      <ul class="pts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5" stroke-width="2"/><path d="m7.8 12.4 3 3 5.4-6"/></svg>Plain conversation, no jargon.</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5" stroke-width="2"/><path d="m7.8 12.4 3 3 5.4-6"/></svg>Price, deadline and scope in writing before we start.</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5" stroke-width="2"/><path d="m7.8 12.4 3 3 5.4-6"/></svg>Works on phones and shows up on Google.</li></ul>
+      <div class="klass">
+        <figure><div class="ph"><img src="../assets/img/aula-logica.webp" width="1400" height="788" alt="Lucas standing in front of the board and projector, teaching programming logic to a class. The students are seen from behind." loading="lazy"></div><figcaption>Programming logic · 28 May 2026</figcaption></figure>
+        <figure><div class="ph"><img src="../assets/img/aula-html.webp" width="960" height="1198" alt="Lucas explaining HTML and CSS next to the projector, with computers from the lab in the foreground." loading="lazy"></div><figcaption>HTML and CSS · 15 June 2026</figcaption></figure>
+      </div>
+    </div>
   </div>
 </section>
-<section class="sec" id="contato">
-  <div class="wrap contact">
-    <div class="contact__text">
-      <p class="eyebrow mono">contact</p>
-      <h2>Ready to get your idea off the paper?</h2>
-      <p class="sec__intro">Fill in the form and the message opens ready in WhatsApp. I usually reply the same day.</p>
-      <ul class="clist">
-        <li><svg class="ic " viewBox="0 0 48 48" width="28" height="28" aria-hidden="true" focusable="false"><path class="d" pathLength="1" d="M8 8h32a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H22l-8 7v-7H8a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3z"/><polyline class="d" pathLength="1" points="14,16 19,20.5 14,25"/><line x1="23" y1="25" x2="31" y2="25"/></svg><span class="mono">WhatsApp</span><a href="https://wa.me/558499256483" target="_blank" rel="noopener">+55 84 9925-6483<span class="sr">(opens in a new tab)</span></a></li>
-        <li><svg class="ic " viewBox="0 0 48 48" width="28" height="28" aria-hidden="true" focusable="false"><rect class="d" pathLength="1" x="4" y="10" width="40" height="28" rx="4"/><polyline class="d" pathLength="1" points="5,13 24,28 43,13"/></svg><span class="mono">Email</span><a href="mailto:macedev.contato@gmail.com">macedev.contato@gmail.com</a></li>
-        <li><svg class="ic " viewBox="0 0 48 48" width="28" height="28" aria-hidden="true" focusable="false"><rect class="d" pathLength="1" x="6" y="6" width="36" height="36" rx="10"/><circle class="d" pathLength="1" cx="24" cy="24" r="8"/><line x1="34.5" y1="13.5" x2="34.6" y2="13.5"/></svg><span class="mono">Instagram</span><a href="https://www.instagram.com/macedev_/" target="_blank" rel="noopener">@macedev_<span class="sr">(opens in a new tab)</span></a></li>
-        <li><svg class="ic " viewBox="0 0 48 48" width="28" height="28" aria-hidden="true" focusable="false"><polyline class="d" pathLength="1" points="17,13 7,24 17,35"/><polyline class="d" pathLength="1" points="31,13 41,24 31,35"/><line class="d" pathLength="1" x1="27" y1="9" x2="21" y2="39"/></svg><span class="mono">GitHub</span><a href="https://github.com/macedev-br" target="_blank" rel="noopener">macedev-br<span class="sr">(opens in a new tab)</span></a></li>
-      </ul>
-    </div>
-    <form class="form" id="form" novalidate aria-label="Get a quote">
-      <label>Your name<input name="nome" type="text" autocomplete="name" required placeholder="Jane Smith"></label>
-      <label>What do you need?
-        <select name="tipo" required>
-          <option value="">Choose an option</option>
-          <option>Website or landing page</option><option>Menu and online ordering</option><option>360° virtual tour</option><option>Android app</option><option>System with a database</option><option>Visual identity</option><option>Not sure yet, let's talk</option>
-        </select>
-      </label>
-      <label>Tell me the idea in a few lines<textarea name="msg" rows="4" placeholder="E.g.: I run a burger place and want a site with a menu and WhatsApp ordering."></textarea></label>
-      <button class="btn" type="submit">Send on WhatsApp</button>
-      <p class="form__err" id="form-err" role="alert" hidden>Fill in your name and choose the project type.</p>
-    </form>
+<section class="trail-v4" id="trajetoria">
+  <div class="wrap">
+    <div class="sec-h reveal"><small>Journey</small><h2>The path so far</h2><p>Projects that left the paper during the technical course, from 2024 to 2026.</p></div>
+    <ol class="trail__track" id="track">
+      <span class="trail__fill" aria-hidden="true"></span>
+      <li class="tn"><i></i><small>Jul 2025</small><b>ConvertAí</b><span>My first independent project, built in physics class.</span></li><li class="tn"><i></i><small>Oct 2025</small><b>Studay</b><span>A study platform for Brazil's ENEM exam.</span></li><li class="tn"><i></i><small>2026</small><b>MapsIF</b><span>A 360° campus guide and final course project.</span></li><li class="tn"><i></i><small>May and Jun 2026</small><b>Teaching</b><span>Programming logic classes (May 28, 2026) and HTML and CSS classes (June 15, 2026).</span></li><li class="tn"><i></i><small>Nov 2026</small><b>Macedev goes live</b><span>The brand and this website, built from scratch.</span></li><li class="tn nx"><i></i><small></small><b>Next</b><span>Information Systems, followed by Cybersecurity.</span></li>
+    </ol>
+    <div class="trail__more reveal"><a class="link" href="trajetoria/">See the full journey <span>›</span></a></div>
   </div>
+</section>
+<section class="talk-v4" id="conversa">
+  <div class="wrap">
+    <div class="sec-h reveal"><small>Quote</small><h2>Shall we talk about your website?</h2><p>Answer in 1 minute. At the end, the chat continues on my WhatsApp with everything noted down.</p></div>
+    <div class="talk__card reveal" id="talk">
+      <div class="prog" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="talk__top">
+        <svg class="mc mascot" data-mood="hello" viewBox="-16 -24 152 140" aria-hidden="true" id="mascot" data-mood="hello"><use href="#lumos"/></svg>
+        <div class="say" id="say" aria-live="polite">Hi! I am Lumos, Lucas’ assistant. What is your business?</div>
+      </div>
+      <div class="step" data-s="0"><div class="opts" id="o-biz"></div></div>
+      <div class="step" data-s="1" hidden><div class="opts" id="o-need"></div></div>
+      <div class="step" data-s="2" hidden>
+        <div class="field"><label for="f-name">What should I call you?</label><input id="f-name" autocomplete="given-name" placeholder="Your name"></div>
+        <div class="field"><label for="f-idea">Tell me the idea in one sentence (optional)</label><textarea id="f-idea" placeholder="E.g.: I want an online menu to receive orders."></textarea></div>
+      </div>
+      <div class="step" data-s="3" hidden><div class="sum" id="sum"></div></div>
+      <div class="talk__foot"><button type="button" class="back" id="back" hidden>Back</button><span></span><button type="button" class="go" id="go" disabled>Continue</button></div>
+      <noscript><p><a class="btn" href="https://wa.me/558499256483">Call on WhatsApp</a> · <a href="mailto:macedev.contato@gmail.com">Or email me</a></p></noscript>
+    </div>
+  </div>
+  <script type="application/json" id="quiz">{"whatsapp":"558499256483","messages":["Hi! I am Lumos, Lucas’ assistant. What is your business?","Nice! What do you need? You can pick more than one.","Almost there. What should I call you?","All set! Take a look and send it on WhatsApp."],"biz":[["Food","restaurant, burger place, bakery"],["Shop","clothes, gifts, general store"],["Beauty and health","salon, esthetics, clinic"],["School or course","classes, tutoring"],["Other","tell me at the end"]],"need":[["A website","present the business"],["Menu or catalog","ordering on WhatsApp"],["360° virtual tour","show the space from inside"],["Android app","installable on the phone"],["Not sure yet","we decide together"]],"next":"Continue","review":"Review","send":"Continue on WhatsApp","hi":"Hi, Lucas! This is {name}.","myBiz":"My business: {biz}.","myNeed":"I need: {need}.","idea":"The idea: {idea}","unknown":"not provided","noIdea":"not sure yet","someone":"someone"}</script>
 </section>
 </main>
 <canvas class="scene" id="scene" aria-hidden="true"></canvas>
@@ -427,6 +375,7 @@
 <div class="grain" aria-hidden="true"></div>
 <script type="application/json" id="cfg">{"whatsapp":"558499256483","hello":"Hi, Lucas! I'm {name} and I came from the Macedev website.","need":"I need: {type}."}</script>
 <script src="../assets/js/main.js?v=06cff976" defer></script>
+<script src="../assets/js/v4.js?v=ebd92e37" defer></script>
 <script src="../assets/js/badge.js?v=d9c66754" defer></script>
 <script src="../assets/js/tour.js?v=26171480" defer></script>
 <script src="../assets/js/scene.js?v=2f9e5fb6" defer></script>

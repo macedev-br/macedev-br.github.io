@@ -38,15 +38,20 @@
     "h1": "Sitios web y apps que tu cliente <em>encuentra</em>, <em>entiende</em> y <em>usa</em>.",
     "sub": "Menú con pedidos por WhatsApp, recorrido virtual 360° de tu espacio, sistemas con login y base de datos. Soy Lucas, desarrollador de Parelhas, Brasil, y te acompaño desde el primer borrador hasta el sitio en línea.",
     "ctaPrimary": "Pedir presupuesto",
-    "ctaSecondary": "Ver trabajos",
+    "ctaSecondary": "Ver lo que hago",
     "chips": [
-      "Responsivo",
       "Aparece en Google",
-      "Recorrido 360°",
-      "Pedidos por WhatsApp"
+      "Pedidos directos por WhatsApp",
+      "Recorrido 360° de tu espacio"
     ],
     "badgeHint": "Arrastra la credencial. Haz clic para girarla.",
-    "badgeLabel": "Credencial interactiva de Lucas Macêdo. Arrastra para balancearla, haz clic o presiona Enter para girarla."
+    "badgeLabel": "Credencial de Lucas Macêdo. Arrastra para balancear, haz clic para girar.",
+    "eyebrow": "Sitios web y apps para negocios de Parelhas y la región",
+    "title": "Tu negocio en línea, <span class=\"ln\"><span class=\"serif\">justo como lo</span> <span class=\"mark\">imaginaste.</span></span>",
+    "lead": "Me encargo del sitio, del menú en línea y del recorrido 360° de tu espacio. Tú cuentas la idea, yo te la muestro lista.",
+    "windowLabel": "studay.site.je",
+    "altStuday": "Sitio Studay, plataforma de estudio para el ENEM",
+    "altMapsif": "App MapsIF, guía del campus en 360 grados"
   },
   "badge": {
     "tag": "DEV",
@@ -437,12 +442,49 @@
     "homeCta": "Volver a la página de inicio",
     "quoteCta": "Conversar sobre un proyecto",
     "milestones": [
-      { "date": "Jul 2025", "approx": true, "title": "ConvertAí", "text": "Mi primer proyecto propio, hecho en la clase de Física.", "link": "convertaiRepo" },
-      { "date": "Oct 2025", "approx": true, "title": "Studay", "text": "Plataforma de estudio para el ENEM.", "link": "studaySite" },
-      { "date": "2026", "approx": true, "confirm": true, "title": "MapsIF", "text": "Guía del campus en 360° y proyecto final del curso.", "link": "mapsifSite" },
-      { "date": "May y jun 2026", "approx": false, "title": "Clases", "text": "Clases de lógica de programación (28/05/2026) y de HTML y CSS (15/06/2026).", "link": "" },
-      { "date": "Nov 2026", "approx": true, "title": "Macedev en línea", "text": "La marca y este sitio, hechos desde cero.", "link": "" },
-      { "date": "", "approx": false, "title": "Próximo", "text": "Sistemas de Información y, después, Ciberseguridad.", "link": "" }
+      {
+        "date": "Jul 2025",
+        "approx": true,
+        "title": "ConvertAí",
+        "text": "Mi primer proyecto propio, hecho en la clase de Física.",
+        "link": "convertaiRepo"
+      },
+      {
+        "date": "Oct 2025",
+        "approx": true,
+        "title": "Studay",
+        "text": "Plataforma de estudio para el ENEM.",
+        "link": "studaySite"
+      },
+      {
+        "date": "2026",
+        "approx": true,
+        "confirm": true,
+        "title": "MapsIF",
+        "text": "Guía del campus en 360° y proyecto final del curso.",
+        "link": "mapsifSite"
+      },
+      {
+        "date": "May y jun 2026",
+        "approx": false,
+        "title": "Clases",
+        "text": "Clases de lógica de programación (28/05/2026) y de HTML y CSS (15/06/2026).",
+        "link": ""
+      },
+      {
+        "date": "Nov 2026",
+        "approx": true,
+        "title": "Macedev en línea",
+        "text": "La marca y este sitio, hechos desde cero.",
+        "link": ""
+      },
+      {
+        "date": "",
+        "approx": false,
+        "title": "Próximo",
+        "text": "Sistemas de Información y, después, Ciberseguridad.",
+        "link": ""
+      }
     ]
   },
   "contact": {
@@ -494,5 +536,169 @@
       "Sistemas web con base de datos",
       "Identidad visual"
     ]
+  },
+  "marquee": {
+    "row1": [
+      "Hamburguesería",
+      "salón de belleza",
+      "Tienda de ropa",
+      "Panadería",
+      "escuela",
+      "Clínica"
+    ],
+    "row2": [
+      "menú en línea",
+      "Recorrido 360°",
+      "Aparece en Google",
+      "pedidos por WhatsApp",
+      "Sitio rápido"
+    ]
+  },
+  "statement": {
+    "text": "Un buen sitio hace <em>una</em> cosa bien: <span>llevar a tu cliente hasta el pedido.</span>"
+  },
+  "servicesV4": {
+    "eyebrow": "Servicios",
+    "title": "Lo que puedo hacer por tu negocio",
+    "intro": "Elige tu tipo de negocio y mira cómo quedaría.",
+    "biz": [
+      "Hamburguesería",
+      "Tienda de ropa",
+      "Salón de belleza",
+      "Escuela o curso"
+    ],
+    "tagSite": "Sitio y página de campaña",
+    "titleSite": "Tu negocio, bonito y fácil de encontrar.",
+    "tagOrder": "Pedidos por WhatsApp",
+    "titleOrder": "El cliente elige. El mensaje llega listo.",
+    "tagTour": "Recorrido virtual 360°",
+    "titleTour": "Tu espacio por dentro, antes de que llegue la gente.",
+    "hintTour": "Arrastra para mirar alrededor",
+    "tagApp": "App Android",
+    "titleApp": "Del prototipo a la app instalable.",
+    "textApp": "Funciona incluso sin internet. Así fue MapsIF, la guía del campus en 360°.",
+    "miniButton": "Pedir por WhatsApp",
+    "altTour": "Recorrido virtual 360° de la fachada del IFSertãoPB, campus Santa Luzia"
+  },
+  "bizData": {
+    "food": {
+      "name": "Zé Burguer",
+      "tag": "Pide hoy, sin fila",
+      "text": "Menú, dirección y horario en destaque, y el pedido llega listo a tu WhatsApp.",
+      "me": "Quiero 2 hamburguesas y 1 refresco",
+      "you": "Anotado. ¿Puedes pagar por PIX?"
+    },
+    "shop": {
+      "name": "Moda Parelhas",
+      "tag": "Novedades de la semana",
+      "text": "Vitrina con fotos, tallas y botón para llamarte por WhatsApp.",
+      "me": "¿Tienes este vestido en M?",
+      "you": "Sí. Te mando la foto ahora."
+    },
+    "beauty": {
+      "name": "Studio Bela",
+      "tag": "Reserva tu horario",
+      "text": "Servicios, precios y agenda por WhatsApp, con fotos de tu trabajo.",
+      "me": "Quiero cortarme el pelo el viernes",
+      "you": "El viernes a las 15 h está libre. ¿Lo confirmo?"
+    },
+    "school": {
+      "name": "Curso Aprender+",
+      "tag": "Inscripciones abiertas",
+      "text": "Clases, precios e inscripción por WhatsApp, sin complicación.",
+      "me": "¿Qué horarios tienen?",
+      "you": "Hay mañana y noche. ¿Cuál prefieres?"
+    }
+  },
+  "aboutV4": {
+    "eyebrow": "Sobre mí",
+    "title": "Quién está <span class=\"serif\">detrás</span> del sitio.",
+    "p1": "Soy <strong>Lucas</strong>, de Parelhas, RN. Estoy terminando el curso técnico en Informática en el IFSertãoPB, Campus Santa Luzia, y aprendo construyendo: todo lo que hago es público en GitHub.",
+    "p2": "Trabajo directamente contigo, sin intermediarios. Quiero entregar algo simple de usar, bonito de ver y con precio justo.",
+    "points": [
+      "Conversación en lenguaje simple, sin jerga.",
+      "Precio, plazo y alcance por escrito antes de empezar.",
+      "Funciona en el celular y aparece en Google."
+    ],
+    "photoAlt": "Retrato de Lucas Macêdo con camiseta negra y el símbolo de Macedev",
+    "hint": "arrastra para balancear · haz clic para girar"
+  },
+  "trailV4": {
+    "eyebrow": "Trayectoria",
+    "title": "El camino hasta aquí",
+    "intro": "Proyectos que salieron del papel durante el curso técnico, de 2024 a 2026.",
+    "more": "Ver la trayectoria completa"
+  },
+  "talkV4": {
+    "eyebrow": "Presupuesto",
+    "title": "¿Hablamos de tu sitio?",
+    "intro": "Responde en 1 minuto. Al final, la conversación continúa en mi WhatsApp con todo anotado.",
+    "messages": [
+      "¡Hola! Soy Lumos, ayudante de Lucas. ¿Cuál es tu negocio?",
+      "¡Bien! ¿Qué necesitas? Puedes marcar más de una.",
+      "Casi listo. ¿Cómo te llamo?",
+      "¡Listo! Míralo y mándalo por WhatsApp."
+    ],
+    "biz": [
+      [
+        "Alimentación",
+        "restaurante, hamburguesería, panadería"
+      ],
+      [
+        "Tienda",
+        "ropa, regalos, variedades"
+      ],
+      [
+        "Belleza y salud",
+        "salón, estética, clínica"
+      ],
+      [
+        "Escuela o curso",
+        "clases, refuerzo"
+      ],
+      [
+        "Otro",
+        "cuéntame al final"
+      ]
+    ],
+    "need": [
+      [
+        "Un sitio",
+        "presentar el negocio"
+      ],
+      [
+        "Menú o catálogo",
+        "pedidos por WhatsApp"
+      ],
+      [
+        "Recorrido virtual 360°",
+        "mostrar el espacio por dentro"
+      ],
+      [
+        "App Android",
+        "instalable en el celular"
+      ],
+      [
+        "Aún no sé",
+        "lo decidimos juntos"
+      ]
+    ],
+    "nameLabel": "¿Cómo te llamo?",
+    "namePh": "Tu nombre",
+    "ideaLabel": "Cuéntame la idea en una frase (opcional)",
+    "ideaPh": "Ej.: quiero un menú en línea para recibir pedidos.",
+    "back": "Volver",
+    "next": "Continuar",
+    "review": "Ver resumen",
+    "send": "Continuar en WhatsApp",
+    "fallback": "Llamar por WhatsApp",
+    "fallbackEmail": "O escríbeme por correo",
+    "hi": "¡Hola, Lucas! Soy {name}.",
+    "myBiz": "Mi negocio: {biz}.",
+    "myNeed": "Necesito: {need}.",
+    "idea": "La idea: {idea}",
+    "unknown": "sin informar",
+    "noIdea": "aún no sé",
+    "someone": "alguien"
   }
 }

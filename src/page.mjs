@@ -3,6 +3,11 @@
 
 import { trajectorySection } from "./sections/trajectory.mjs";
 import { lumosDefs, progressBar } from "./sections/base.mjs";
+import { heroV4, marqueeV4, statementV4 } from "./sections/hero.mjs";
+import { servicesV4 } from "./sections/services.mjs";
+import { aboutV4 } from "./sections/about.mjs";
+import { trailV4 } from "./sections/trail.mjs";
+import { talkV4 } from "./sections/talk.mjs";
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
@@ -151,7 +156,7 @@ function head(ctx) {
 
   <link rel="preload" href="${rel}assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${rel}assets/css/style.css?v=${hashes.css}">
-  <script>try{var k=localStorage.getItem("macedev-theme");if(k!=="light"&&k!=="dark"){k=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.dataset.theme=k}catch(e){}document.documentElement.classList.add("js")</script>
+  <script>try{var k=localStorage.getItem("macedev-theme");if(k!=="light"&&k!=="dark"){k="light"}document.documentElement.dataset.theme=k}catch(e){}document.documentElement.classList.add("js")</script>
   <script type="application/ld+json">${JSON.stringify(pageLd)}</script>
   ${cfg.analytics.goatcounter ? `<script data-goatcounter="https://${esc(cfg.analytics.goatcounter)}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>` : ""}
 </head>`;
@@ -555,20 +560,24 @@ ${lumosDefs()}
 ${progressBar()}
 ${nav(ctx)}
 <main id="conteudo">
-${hero(ctx)}
-${services(ctx)}
+${heroV4(ctx)}
+${marqueeV4(ctx)}
+${statementV4(ctx)}
+${servicesV4(ctx)}
 ${tour(ctx)}
 ${works(ctx)}
 ${principles(ctx)}
 ${process(ctx)}
-${about(ctx)}
-${contact(ctx)}
+${aboutV4(ctx)}
+${trailV4(ctx)}
+${talkV4(ctx)}
 </main>
 <canvas class="scene" id="scene" aria-hidden="true"></canvas>
 ${footer(ctx)}
 <div class="grain" aria-hidden="true"></div>
 <script type="application/json" id="cfg">${JSON.stringify(runtime)}</script>
 <script src="${rel}assets/js/main.js?v=${hashes.main}" defer></script>
+<script src="${rel}assets/js/v4.js?v=${hashes.v4}" defer></script>
 <script src="${rel}assets/js/badge.js?v=${hashes.badge}" defer></script>
 <script src="${rel}assets/js/tour.js?v=${hashes.tour}" defer></script>
 <script src="${rel}assets/js/scene.js?v=${hashes.scene}" defer></script>
@@ -608,7 +617,7 @@ export function render404(ctx) {
   <link rel="icon" href="${base}/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="${base}/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${base}/assets/css/style.css?v=${hashes.css}">
-  <script>try{var k=localStorage.getItem("macedev-theme");if(k!=="light"&&k!=="dark"){k=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.dataset.theme=k}catch(e){}document.documentElement.classList.add("js")</script>
+  <script>try{var k=localStorage.getItem("macedev-theme");if(k!=="light"&&k!=="dark"){k="light"}document.documentElement.dataset.theme=k}catch(e){}document.documentElement.classList.add("js")</script>
 </head>
 <body class="nf">
   <main class="nf__in">

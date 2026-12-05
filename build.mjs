@@ -43,7 +43,7 @@ for (const code of ["en", "es"]) {
   }
 }
 
-const hashes = { css: hash("assets/css/style.css"), main: hash("assets/js/main.js"), badge: hash("assets/js/badge.js"), tour: hash("assets/js/tour.js"), scene: hash("assets/js/scene.js"), trajectory: hash("assets/js/trajectory.js") };
+const hashes = { css: hash("assets/css/style.css"), main: hash("assets/js/main.js"), badge: hash("assets/js/badge.js"), tour: hash("assets/js/tour.js"), scene: hash("assets/js/scene.js"), trajectory: hash("assets/js/trajectory.js"), v4: hash("assets/js/v4.js") };
 const langs = order.map((l) => ({ ...l, ogLocale: content[l.code].ogLocale, label: content[l.code].label, langName: content[l.code].langName }));
 
 const trajectoryPaths = Object.fromEntries(order.map((l) => [l.code, `${l.path}trajetoria/`.replace(/\/\//g, "/")]));
